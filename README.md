@@ -1,17 +1,19 @@
-# Hsuan — Shopify 設計與改版作品集
+# 吳季璿 Jihsuan Wu — 設計作品集
 
-MOVA TW 專案的介面改版、互動設計、App 整合與 SEO 內容整理。
+靜態作品集網站，發布於 https://jihsuan.github.io/portfolio/ 。
 
-- index.html：作品集首頁，含後台到商品頁的互動重製展示。
-- mova-store/index.html：2026-10-30 保存的公開商城，含本地圖片、商品頁與站內影片。
+## 頁面
 
-## 公開展示
+- `index.html`：個人介紹、學經歷、工具與工作技能。
+- `mova.html`：MOVA Shopify 改版案例與既有互動展示。
+- `photography.html`：四個攝影企劃專案、流程與 40 張精選照片。
+- `graphic-design.html`：平面設計作品入口，後續補充。
+- `mova-store/`：原有 MOVA 商城保存版，保留原有內容。
 
-本網站為個人作品與專案歷史展示，並非 MOVA 官方營運商店。售價、活動與供貨狀態為保存當日紀錄；展示購物車不會建立訂單或付款。本專案未包含 Shopify 後台、會員與訂單資料。YouTube 原影片播放仍需連線。
+## 更新內容
 
-## GitHub Pages
+共用樣式及互動位於 `assets/css/` 與 `assets/js/`。
+個人資料、攝影專案與照片索引另存於 `data/`，便於後續維護；HTML 由這些內容產生，修改資料後需同步更新頁面。
 
-Settings → Pages → Deploy from a branch → main → /(root)。
-保留 .nojekyll，確保以靜態檔案發布。
-
-本地瀏覽請開啟 index.html，並保留完整 mova-store 資料夾。
+網站不使用第三方程式庫、不收集訪客資料。MOVA 的購物車、規格與後台展示僅為作品集內的示範，未連接真實商店訂單。
+攝影企劃、腳本與現場統籌：吳季璿 Jihsuan Wu；攝影：攝影師與攝影團隊。

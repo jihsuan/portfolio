@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="吳季璿 Jihsuan Wu 的 MOVA 網站改版作品。以 MOVA 專案為起點，記錄商品頁改版、互動優化、App 整合與 SEO 基礎整理。">
+  <meta name="theme-color" content="#f4f2ec">
+  <title>MOVA 網站作品 | 吳季璿 Jihsuan Wu</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    :root{--paper:#f4f2ec;--ink:#232421;--muted:#71716a;--line:#d6d4cc;--orange:#ec482a;--lilac:#e8e5ee;--white:#fff;--ease:cubic-bezier(.22,.61,.36,1)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:98px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+    ::selection{background:var(--orange);color:#fff}
+    button,input,select{font:inherit}
+    a{color:inherit;text-decoration:none}
+    button{color:inherit;cursor:pointer}
+    button:disabled{cursor:wait}
+    button,a,select{touch-action:manipulation}
+    a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:5px}
+    button{border:0;background:none}
+    img{max-width:100%;height:auto;display:block}
+    [hidden]{display:none!important}
+    .wrap{width:min(1320px,calc(100% - 112px));margin:auto}
+    .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:11px;letter-spacing:.08em;line-height:1.5}
+    .label{text-transform:uppercase;font-size:11px;letter-spacing:.12em;font-weight:600}
+    .accent{color:var(--orange)}
+    .skip-link{position:fixed;z-index:50;top:-60px;left:20px;background:var(--ink);color:#fff;padding:10px 16px}
+    .skip-link:focus{top:12px}
+    .site-header{position:sticky;top:0;z-index:20;background:rgba(244,242,236,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+    .header-inner{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .wordmark{font-size:30px;letter-spacing:-1.8px;font-weight:750;line-height:1}
+    .wordmark span{color:var(--orange)}
+    .header-meta{margin-right:auto;margin-left:24px;color:var(--muted);font-size:10px;line-height:1.5;letter-spacing:.08em}
+    .main-nav{display:flex;gap:30px;align-items:center;font-size:13px}
+    .main-nav a{padding:8px 0;position:relative}
+    .main-nav a:after{content:"";position:absolute;bottom:1px;left:0;height:1px;width:0;background:var(--orange);transition:width .25s}
+    .main-nav a:hover:after,.main-nav a.active:after{width:100%}
+    .header-action{font-size:11px;border:1px solid var(--ink);border-radius:100px;padding:9px 16px;transition:background .2s,color .2s}
+    .header-action:hover{background:var(--ink);color:#fff}
+    .menu-toggle{display:none}
+    .hero{padding:66px 0 40px}
+    .hero-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+    .eyebrow{display:flex;gap:10px;align-items:center}
+    .tiny-star{font-size:22px;line-height:1;color:var(--orange)}
+    .edition{color:var(--muted)}
+    .hero-grid{display:grid;grid-template-columns:1.03fr 1fr;gap:38px;align-items:center}
+    .hero h1{font-size:clamp(52px,5.7vw,85px);letter-spacing:-.065em;line-height:1.23;margin:0 0 26px;font-weight:750}
+    .hero h1 em{font-style:normal;position:relative;display:inline-block}
+    .hero h1 em:after{content:"";height:5px;position:absolute;bottom:-5px;left:0;right:0;background:var(--orange);transform:rotate(-1deg)}
+    .hero-lead{font-size:15px;line-height:1.95;color:#66675f;max-width:370px;margin:0}
+    .hero-links{display:flex;align-items:center;gap:25px;margin-top:34px}
+    .primary-link{display:inline-flex;gap:30px;align-items:center;background:var(--ink);color:#fff;padding:13px 20px;font-size:13px;transition:background .2s}
+    .primary-link:hover{background:var(--orange)}
+    .text-link{display:inline-flex;align-items:center;gap:12px;font-size:13px;border-bottom:1px solid var(--line);padding:6px 0}
+    .text-link:hover{border-color:var(--ink)}
+    .hero-note{margin-top:34px;color:var(--muted);font-size:10px}
+    .hero-art{position:relative;background:#e8e6df;min-height:428px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:3px}
+    .hero-art:before{content:"MOVA";position:absolute;top:31px;left:30px;font-weight:750;letter-spacing:-3px;font-size:58px;line-height:1;color:rgba(35,36,33,.09)}
+    .hero-product{width:75%;mix-blend-mode:multiply;margin-top:25px;transition:transform 1s var(--ease)}
+    .hero-art:hover .hero-product{transform:translateY(-7px) rotate(-2deg)}
+    .art-caption{position:absolute;left:26px;bottom:23px;font-size:10px;color:#77786f;line-height:1.8}
+    .art-index{position:absolute;right:25px;top:27px;border:1px solid #babbb1;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:11px}
+    .floating-note{position:absolute;bottom:39px;right:20px;background:var(--paper);border:1px solid #d6d4cc;padding:14px 17px;box-shadow:0 10px 25px #28291a0b;transform:rotate(-3deg);font-size:11px;line-height:1.7}
+    .floating-note strong{display:block;font-size:15px;letter-spacing:-.02em}
+    .floating-note .dot{display:inline-block;width:5px;height:5px;background:var(--orange);border-radius:50%;margin-right:6px}
+    .project-context{margin-top:50px;padding-top:23px;display:grid;grid-template-columns:1fr 1.3fr 1.4fr .9fr;border-top:1px solid var(--line);gap:20px}
+    .context-item .label{color:var(--muted);font-size:9px}
+    .context-item p{margin:6px 0 0;font-size:12px}
+    .context-item:last-child{text-align:right}
+    .section{padding:88px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:36px}
+    .section-kicker{display:flex;gap:15px;align-items:center;margin-bottom:19px;color:var(--muted)}
+    .section-kicker .num{color:var(--orange)}
+    h2{font-size:clamp(30px,3vw,43px);line-height:1.4;letter-spacing:-.055em;margin:0;font-weight:700}
+    .section-intro{font-size:13px;line-height:1.95;max-width:315px;margin:0 0 3px;color:var(--muted)}
+    .work-section{padding-top:74px}
+    .filter-bar{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);margin-bottom:24px;gap:15px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{border:1px solid transparent;padding:7px 14px;border-radius:99px;font-size:12px;color:var(--muted)}
+    .filter[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:white}
+    .filter:hover{color:var(--ink);background:#e7e5de}
+    .filter[aria-pressed="true"]:hover{color:white;background:var(--ink)}
+    .filter small{font-size:9px;margin-left:6px;opacity:.7}
+    .result-count{color:var(--muted);white-space:nowrap;font-size:10px}
+    .projects{display:grid;grid-template-columns:1fr 1fr;gap:42px 30px}
+    .project{min-width:0}
+    .project.featured{grid-column:1/-1;display:grid;grid-template-columns:1.45fr 1fr;gap:45px;padding-bottom:42px;border-bottom:1px solid var(--line);align-items:center}
+    .project.featured.is-filtered{grid-column:auto;display:block;padding:0;border:0}
+    .project-cover{aspect-ratio:1.7;position:relative;overflow:hidden;margin-bottom:22px;border:1px solid #dedcd5;border-radius:3px}
+    .featured .project-cover{margin:0;aspect-ratio:1.44}
+    .cover-tag{position:absolute;top:17px;left:20px;z-index:2;font-size:9px;letter-spacing:.08em}
+    .cover1{background:#e8e5ee;display:flex;align-items:center;justify-content:center;padding:48px 30px 28px}
+    .mini-browser{background:#fff;width:100%;max-width:550px;box-shadow:0 15px 45px #30233c1a;border-radius:5px 5px 0 0;overflow:hidden;transform:rotate(-2deg);border:1px solid #d4d0da}
+    .browser-bar{height:25px;border-bottom:1px solid #eceaec;background:#f6f6f6;display:flex;gap:4px;align-items:center;padding:0 10px;font-size:6px;color:#a4a39e}
+    .browser-bar i{width:4px;height:4px;border-radius:50%;background:#ccc}
+    .browser-bar span{margin-left:16px}
+    .mini-header{height:27px;background:#171817;color:#fff;padding:4px 15px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+    .mini-header span{font-size:6px;font-weight:400;letter-spacing:1px}
+    .mini-pdp{display:grid;grid-template-columns:1fr .85fr;padding:20px;gap:17px;background:#f4f4f3}
+    .mini-image{mix-blend-mode:multiply;align-self:center}
+    .mini-thumbs{display:flex;gap:4px;margin-top:3px}
+    .mini-thumbs img{width:18%;aspect-ratio:1;object-fit:cover;border:1px solid #d9d8d2}
+    .mini-copy{font-size:7px}
+    .mini-copy strong{font-size:15px;line-height:1.2;letter-spacing:-.5px;display:block;margin-bottom:10px}
+    .mini-line{height:3px;background:#d8d8d3;margin:6px 0;width:90%}
+    .mini-line.short{width:65%}
+    .mini-options{display:flex;gap:4px;margin:15px 0 10px}
+    .mini-options b{padding:4px 9px;background:#202120;color:#fff;font-size:6px;font-weight:400}
+    .mini-gift{background:white;border:1px solid #d4d4cc;padding:7px;margin-bottom:5px;font-size:6px}
+    .mini-gift span{color:#888;margin-right:8px}
+    .mini-cta{background:#202120;color:#fff;text-align:center;font-size:6px;padding:7px;margin-top:9px}
+    .preview-caption{position:absolute;right:14px;bottom:10px;font-size:8px;color:#817b87}
+    .project-topline{display:flex;gap:8px;align-items:center;margin-bottom:11px;font-size:10px;color:var(--muted);letter-spacing:.06em}
+    .project-topline .index{color:var(--orange);margin-right:5px}
+    .project h3{font-size:24px;line-height:1.45;letter-spacing:-.035em;margin:0 0 13px;font-weight:650}
+    .featured h3{font-size:30px}
+    .project-desc{font-size:13px;line-height:1.95;color:var(--muted);margin:0 0 18px;max-width:470px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .tags span{border:1px solid var(--line);font-size:9px;padding:4px 8px;letter-spacing:.02em}
+    .case-details{margin-top:17px;border-top:1px solid var(--line)}
+    .case-details summary{list-style:none;font-size:12px;padding:14px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:15px}
+    .case-details summary::-webkit-details-marker{display:none}
+    .case-details summary span{font-size:17px;line-height:1;transition:transform .25s}
+    .case-details[open] summary span{transform:rotate(45deg)}
+    .detail-body{font-size:12px;line-height:1.9;padding:5px 0 12px}
+    .detail-body h4{margin:13px 0 5px;font-size:11px;color:var(--orange);font-weight:600}
+    .detail-body p{margin:0;color:#64655e}
+    .detail-body code{font-size:10px;overflow-wrap:anywhere;background:#e7e5dd;padding:1px 4px}
+    .detail-source{font-size:10px!important;color:#8b8a81!important;margin-top:16px!important}
+    .cover2{background:#e8e7e1;display:flex;align-items:center;justify-content:center}
+    .variant-art{background:#fafaf7;padding:24px 27px;width:72%;box-shadow:0 8px 20px #27271b0b;transform:rotate(2deg)}
+    .variant-art .art-label{font-size:9px;color:#7e7e75;display:flex;justify-content:space-between;gap:8px}
+    .variant-art strong{font-size:21px;letter-spacing:-.5px}
+    .variant-art .options{display:flex;gap:8px;margin:15px 0}
+    .variant-art .options span{border:1px solid #c7c7be;padding:9px 16px;font-size:9px}
+    .variant-art .options span:first-child{background:#262721;color:white;border-color:#262721}
+    .sync-line{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dddcd4;padding-top:13px;font-size:8px;color:#77776f}
+    .sync-line .sync-dot{width:5px;height:5px;border-radius:50%;background:var(--orange);margin-right:5px;display:inline-block}
+    .cover3{background:#e8e9e2;display:flex;align-items:center;justify-content:center}
+    .gift-art{display:flex;gap:13px;width:78%;transform:rotate(-2deg)}
+    .gift-art-card{flex:1;background:#fafaf7;box-shadow:0 10px 20px #27271b08}
+    .gift-art-title{background:#252621;color:#fff;text-align:center;font-size:9px;padding:8px}
+    .gift-art-body{padding:15px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:9px;color:#74766a}
+    .box-icon{width:38px;height:38px;flex-shrink:0}
+    .box-icon path,.box-icon rect{fill:none;stroke:currentColor;stroke-width:1.3}
+    .cover4{background:#272822;display:flex;align-items:center;justify-content:center;gap:32px}
+    .cover4 .cover-tag{color:#c9c9bb}
+    .points-orbit{width:105px;height:105px;border:1px solid #74766a;border-radius:50%;color:#f4f2ec;display:grid;place-items:center;position:relative;transform:rotate(-10deg)}
+    .points-orbit:after{content:"";width:14px;height:14px;background:var(--orange);border-radius:50%;position:absolute;right:1px;top:12px}
+    .points-orbit span{font-size:14px;font-weight:600;letter-spacing:-.02em}
+    .flow-art{font-size:9px;color:#a8aa9b;display:flex;flex-direction:column;gap:11px;min-width:105px}
+    .flow-art span{padding:0 0 8px;border-bottom:1px solid #535549}
+    .flow-art span.active{color:#f5f3e9;border-color:var(--orange)}
+    .project:nth-child(4){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:30px;border-top:1px solid var(--line)}
+    .project:nth-child(4) .project-cover{margin:0}
+    .projects.filtered{gap:40px 30px}
+    .projects.filtered .project:nth-child(4){grid-column:auto;display:block;padding:0;border:0}
+    .projects.filtered .project:nth-child(4) .project-cover,.projects.filtered .featured .project-cover{margin-bottom:22px;aspect-ratio:1.7}
+    .projects.filtered .featured h3{font-size:24px}
+    .project.seo-project{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-top:30px;border-top:1px solid var(--line)}
+    .project.seo-project .project-cover{margin:0}
+    .projects.filtered .seo-project{display:block;grid-column:auto;padding:0;border:0}
+    .projects.filtered .seo-project .project-cover{margin-bottom:22px}
+    .cover5{background:#e0e6e5;display:flex;align-items:center;justify-content:center;padding:42px 35px 25px}
+    .cover6{background:#dfddd6;display:flex;align-items:center;justify-content:center;padding:43px 25px 25px}
+    .store-browser{width:100%;background:#050505;transform:rotate(-1.5deg);border-radius:5px;overflow:hidden;box-shadow:0 12px 35px #27241f1f}
+    .store-browser .browser-bar{background:#f6f5f0;color:#949385;border-color:#e5e3d9}
+    .store-browser-header{padding:10px 15px;text-align:center;font-weight:700;color:white;letter-spacing:-1px;font-size:21px;line-height:1.2}
+    .store-browser img{width:100%;height:auto}
+    .store-browser-footer{display:flex;gap:9px;background:#f3f3ee;padding:10px;justify-content:center}
+    .store-browser-footer span{font-size:8px;border-right:1px solid #d2d3c8;padding:0 9px;color:#747963}
+    .store-browser-footer span:last-child{border:0}
+    .audit-art{background:#f9faf6;width:100%;max-width:430px;transform:rotate(1.5deg);padding:22px 24px;box-shadow:0 10px 25px #24322a0a}
+    .audit-art-head{display:flex;justify-content:space-between;gap:15px;font-size:9px;letter-spacing:.08em;color:#747f76;border-bottom:1px solid #d7ddd3;padding-bottom:10px;margin-bottom:7px}
+    .audit-art-line{font-size:10px;display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e2e6dc;gap:15px}
+    .audit-art-line:last-child{border-bottom:0}
+    .audit-art-line strong{font-weight:600}
+    .audit-art-line .arrow{color:var(--orange);margin:0 8px}
+    .seo-section{padding-top:10px}
+    .seo-grid{display:grid;grid-template-columns:1fr 1.14fr;gap:50px;align-items:start}
+    .seo-section .section-intro{max-width:355px}
+    .seo-preview{border:1px solid #d2d8d0;background:#e6e9e2;padding:27px;margin-top:26px}
+    .seo-preview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+    .seo-preview-label{font-size:9px;letter-spacing:.07em;color:#6c796c}
+    .seo-switch{display:flex;gap:3px}
+    .seo-switch button{font-size:10px;padding:5px 10px;border:1px solid transparent}
+    .seo-switch button[aria-pressed="true"]{border-color:#b7c0b3;background:#f6f7f1}
+    .serp-card{background:#fff;border:1px solid #d9ded3;padding:24px 22px;min-height:225px}
+    .serp-identity{display:flex;align-items:center;gap:10px;margin-bottom:15px}
+    .serp-icon{height:27px;width:27px;border-radius:50%;background:#1f211d;color:white;font-size:10px;font-weight:700;display:grid;place-items:center}
+    .serp-identity p{font-size:11px;line-height:1.5;margin:0}
+    .serp-identity span{font-size:9px;color:#818678}
+    .serp-title{font-size:17px;line-height:1.55;font-weight:500;color:#344d7d;margin:0 0 9px;overflow-wrap:anywhere}
+    .serp-desc{font-size:11px;line-height:1.9;color:#747a6d;margin:0;overflow-wrap:anywhere}
+    .seo-preview-note{font-size:9px;color:#808a79;margin:15px 0 0;line-height:1.8}
+    .seo-log{border-top:1px solid var(--line)}
+    .seo-log-row{display:grid;grid-template-columns:34px 1fr;gap:13px;padding:21px 0;border-bottom:1px solid var(--line)}
+    .seo-log-row .mono{color:var(--orange);padding-top:3px;font-size:10px}
+    .seo-log-row h3{font-size:16px;line-height:1.6;margin:0 0 7px;font-weight:600;letter-spacing:-.02em}
+    .seo-log-row p{font-size:12px;color:var(--muted);margin:0;line-height:1.95}
+    .audit-note{margin-top:24px;font-size:10px;line-height:1.9;color:#8a8d7e}
+    .audit-record{margin-top:24px;background:#ebe9e1;padding:18px 20px}
+    .audit-record .label{color:#777c6c;font-size:9px}
+    .audit-metrics{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px}
+    .audit-metrics span{display:block;font-size:10px;color:#858879;margin-bottom:4px}
+    .audit-metrics strong{font-size:20px;font-weight:500;letter-spacing:.02em}
+    .audit-metrics em{font-style:normal;font-size:15px;margin:0 10px;color:var(--orange)}
+    .playground{background:#24251f;color:#f4f2ec;padding:80px 0 78px}
+    .playground .section-kicker{color:#a5a79b}
+    .playground .section-intro{color:#aeb0a2;max-width:340px}
+    .playground-head{margin-bottom:32px}
+    .playground h2 .accent{color:#f96849}
+    .workbench{background:#f5f4ee;color:var(--ink);border-radius:5px;overflow:hidden}
+    .bench-toolbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dddcd3;padding:0 22px;gap:16px}
+    .demo-tabs{display:flex;gap:25px}
+    .demo-tab{font-size:12px;padding:19px 0;position:relative;color:var(--muted)}
+    .demo-tab[aria-selected="true"]{color:var(--ink);font-weight:700}
+    .demo-tab[aria-selected="true"]:after{content:"";position:absolute;bottom:-1px;height:3px;left:0;right:0;background:var(--orange)}
+    .demo-status{color:#85867b;font-size:9px;white-space:nowrap}
+    .demo-status:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--orange);margin-right:7px}
+    .demo-panel{min-height:445px}
+    .gallery-demo{display:grid;grid-template-columns:1.05fr 1fr;gap:0}
+    .gallery-stage{background:#eeede7;padding:25px 40px 16px}
+    .gallery-main-wrap{height:280px;display:flex;justify-content:center;align-items:center;position:relative}
+    .gallery-main{height:100%;width:100%;object-fit:contain;mix-blend-mode:multiply;transition:opacity .18s}
+    .gallery-counter{position:absolute;right:-8px;top:0;color:#939489;font-size:9px}
+    .gallery-thumbnails{display:flex;justify-content:center;gap:9px;margin-top:17px}
+    .thumbnail{padding:3px;border:1px solid #cfcec5;background:#f4f3ed;width:47px;border-radius:1px}
+    .thumbnail[aria-pressed="true"]{border:1px solid var(--ink)}
+    .thumbnail img{aspect-ratio:1;object-fit:cover;width:100%}
+    .demo-explanation{padding:46px 42px}
+    .demo-step{font-size:9px;letter-spacing:.12em;color:var(--orange);margin-bottom:21px}
+    .demo-explanation h3{font-size:27px;line-height:1.5;letter-spacing:-.04em;margin:0 0 18px;font-weight:650}
+    .demo-explanation p{font-size:13px;line-height:1.95;color:var(--muted);margin:0 0 24px;max-width:380px}
+    .demo-instruction{border-top:1px solid #dcdad0;padding-top:16px;font-size:11px;color:#6e7063;display:flex;align-items:center;gap:10px}
+    .small-arrow{font-size:19px;color:var(--orange)}
+    .demo-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:25px}
+    .demo-bottom p{color:#a5a79b;font-size:10px;line-height:1.8;margin:0;max-width:600px}
+    .demo-bottom .mono{color:#86897a;white-space:nowrap;font-size:9px}
+    .variant-demo{display:grid;grid-template-columns:1.05fr 1fr}
+    .variant-stage{padding:40px;background:#eeede7;display:flex;align-items:center;justify-content:center}
+    .variant-widget{background:#fff;width:100%;max-width:400px;padding:29px;box-shadow:0 10px 28px #2525190a}
+    .widget-eyebrow{font-size:9px;color:#909182;letter-spacing:.1em}
+    .variant-widget h4{font-size:21px;margin:12px 0 6px}
+    .selected-label{font-size:12px;color:#797b6d;margin:0 0 17px}
+    .variant-buttons{display:flex;gap:7px;flex-wrap:wrap}
+    .variant-option{padding:10px 15px;border:1px solid #d3d3c9;font-size:11px}
+    .variant-option[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+    .variant-option.unavailable{color:#8a8b80}
+    .variant-option.unavailable[aria-pressed="true"]{color:white;background:#737568}
+    .native-select-wrap{display:block;margin-top:24px;font-size:10px;color:#8a8b7f}
+    .native-select-wrap select{display:block;width:100%;background:#fafaf7;border:1px solid #d9d9ce;padding:8px 9px;font-size:11px;margin-top:7px;border-radius:0;color:var(--ink)}
+    .variant-state{border-top:1px solid #e2e2da;padding-top:14px;margin-top:19px;display:flex;justify-content:space-between;align-items:center;font-size:10px}
+    .state-available{color:#527357}
+    .state-unavailable{color:#a4553c}
+    .integration-demo{display:grid;grid-template-columns:1.05fr 1fr}
+    .integration-stage{background:#eeede7;padding:25px;display:flex;flex-direction:column;align-items:center;gap:16px;justify-content:center}
+    .view-switch{display:flex;gap:5px;background:#e1e0d7;padding:3px;border-radius:3px;align-self:center}
+    .view-switch button{font-size:10px;padding:5px 12px;color:#77796b;border-radius:2px}
+    .view-switch button[aria-pressed="true"]{background:#fff;color:#24251f;box-shadow:0 1px 3px #00000010}
+    .integration-widget{width:100%;max-width:460px;padding:17px;background:#fff;transition:max-width .3s;box-shadow:0 9px 25px #25251908}
+    .integration-widget.mobile-view{max-width:240px}
+    .app-output{display:flex;flex-direction:column;gap:10px}
+    .demo-gift-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .mobile-view .demo-gift-row{grid-template-columns:1fr}
+    .demo-gift-card{border:1px solid #deded3;min-width:0}
+    .demo-gift-card b{display:block;text-align:center;font-size:9px;font-weight:500;background:#25261f;color:#fff;padding:5px}
+    .demo-gift-card p{font-size:10px;margin:13px 10px;text-align:center;color:#818373}
+    .demo-points{font-size:10px;padding:10px;text-align:center;background:#f4f2ec;order:2;color:#7a7059}
+    .demo-points .accent{margin-right:6px}
+    .purchase-placeholder{background:#25261f;color:#fff;text-align:center;padding:9px;margin-top:10px;font-size:10px}
+    .reload-app{font-size:10px;border-bottom:1px solid #b3b5a6;padding:3px 0;color:#737669}
+    .reload-app:disabled{opacity:.6}
+    .integration-announcement{font-size:9px;color:#7d806f;min-height:14px;margin-top:2px;text-align:center}
+    .app-skeleton{height:105px;background:linear-gradient(90deg,#ededdf 25%,#f8f8ef 50%,#ededdf 75%);background-size:200% 100%;animation:shimmer 1s infinite}
+    .demo-tabs{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;flex:1}
+    .demo-status{flex-shrink:0}
+    .demo-tab{white-space:nowrap;flex-shrink:0}
+    .studio-demo{background:#e9ebe5;padding:24px}
+    .studio-toolbar{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:18px}
+    .studio-kicker{font-size:9px;color:#6b7669;letter-spacing:.1em;margin-bottom:5px}
+    .studio-toolbar h3{font-size:18px;letter-spacing:-.025em;line-height:1.5;margin:0;font-weight:600}
+    .studio-tools{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+    .studio-tools button{font-size:10px;padding:8px 11px;background:#f7f8f2;border:1px solid #cfd4c9;border-radius:4px;white-space:nowrap}
+    .studio-tools button:hover{border-color:#8a9784}
+    .studio-steps{display:flex;align-items:center;gap:12px;font-size:10px;color:#7d8777;flex-wrap:wrap;margin-bottom:18px}
+    .studio-steps b{font-weight:500;color:#3f5840}
+    .studio-steps i{font-style:normal;color:#a1aa99}
+    .studio-layout{display:grid;grid-template-columns:minmax(290px,.82fr) minmax(0,1.18fr);gap:18px;align-items:start}
+    .studio-admin{background:#fff;border:1px solid #cfd5c8;border-radius:6px;overflow:hidden}
+    .studio-admin-brand{height:42px;background:#29352c;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px}
+    .studio-admin-brand span{font-size:9px;color:#bbc9b8}
+    .studio-admin-body{padding:20px}
+    .studio-breadcrumb{font-size:9px;color:#8e9887;margin-bottom:10px}
+    .studio-admin h4{font-size:18px;letter-spacing:-.02em;margin:0 0 17px;font-weight:600}
+    .studio-setting-tabs{display:flex;gap:5px;border-bottom:1px solid #e0e5da;margin-bottom:19px}
+    .studio-setting-tab{font-size:11px;padding:7px 10px 10px;color:#819078;border-bottom:2px solid transparent;white-space:nowrap}
+    .studio-setting-tab[aria-selected="true"]{border-color:#3e6848;color:#294d32;font-weight:600}
+    .studio-setting-panel{min-height:208px}
+    .studio-field-label{display:block;font-size:11px;font-weight:600;color:#40583d;margin:0 0 8px}
+    .studio-field-code{font-size:9px;font-family:Consolas,monospace;font-weight:400;color:#8d9885;display:block;margin-top:3px}
+    .studio-media-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+    .studio-media-button{padding:4px;border:1px solid #d5ddcd;background:#f8faf4;border-radius:4px;position:relative;min-width:0}
+    .studio-media-button[aria-pressed="true"]{border-color:#456b49;box-shadow:0 0 0 1px #456b49}
+    .studio-media-button img{aspect-ratio:1;width:100%;object-fit:cover;border-radius:2px}
+    .studio-media-button small{position:absolute;left:2px;top:2px;background:#fff;font-size:8px;line-height:1.5;padding:1px 3px;color:#4a6744;border-radius:2px}
+    .studio-image-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+    .studio-image-actions button{border:1px solid #d5ddcd;border-radius:3px;padding:5px 9px;font-size:10px;color:#496445;background:white}
+    .studio-image-actions button:disabled{color:#b0b7a8;cursor:default}
+    .studio-selection{font-size:9px;color:#84917b;margin:10px 0}
+    .studio-tip{font-size:10px;line-height:1.9;color:#85917d;margin:13px 0 0}
+    .studio-admin-footer{padding:14px 20px;border-top:1px solid #e2e7dc;background:#fafbf7;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .studio-apply{background:#2e5838;color:white;border-radius:4px;padding:9px 16px;font-size:11px;white-space:nowrap}
+    .studio-apply:hover{background:#22492c}
+    .studio-save-status{font-size:9px;color:#78906e;line-height:1.7;max-width:195px}
+    .studio-check{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid #e3e7dd;font-size:11px;color:#4a6144}
+    .studio-check input{accent-color:#3d6844;width:17px;height:17px;flex-shrink:0;margin:0}
+    .studio-check span small{display:block;font-size:9px;color:#8b9782;margin-top:3px}
+    .studio-seo-field{display:block;font-size:10px;color:#536b4a;margin-bottom:13px}
+    .studio-seo-field input,.studio-seo-field textarea{display:block;margin-top:6px;width:100%;border:1px solid #ccd6c4;border-radius:4px;padding:9px 10px;background:#fff;color:#354d30;font-size:11px;line-height:1.7}
+    .studio-seo-field textarea{resize:vertical;min-height:90px;max-height:180px}
+    .studio-field-count{display:flex;justify-content:space-between;font-size:9px;color:#8c9983;margin-top:5px}
+    .studio-front{min-width:0}
+    .studio-front-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px 10px}
+    .studio-front-label{font-size:10px;color:#6c7d61}
+    .studio-front-controls .view-switch{margin:0}
+    .studio-device{background:#fff;border:1px solid #cfd5c8;border-radius:5px;overflow:hidden;width:100%;margin:0 auto;transition:max-width .25s}
+    .studio-device.is-mobile{max-width:330px}
+    .studio-shop-header{padding:10px 17px;background:#22241f;color:#fff;display:flex;justify-content:space-between;gap:15px;align-items:center;font-size:11px;font-weight:700}
+    .studio-shop-header span{font-weight:400;font-size:9px;color:#c0c2b4}
+    .studio-shop-header b{font-size:9px;font-weight:400;display:inline-grid;place-items:center;background:#5a6152;border-radius:50%;width:18px;height:18px;margin-left:4px;color:white}
+    .studio-product-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:21px 18px}
+    .studio-gallery{min-width:0}
+    .studio-main-image{width:100%;height:225px;object-fit:contain;background:#f5f5ef}
+    .studio-thumbnails{display:flex;gap:5px;margin-top:10px;justify-content:center}
+    .studio-thumbnail{border:1px solid #d5d9cd;padding:2px;width:32px;min-width:0;background:white}
+    .studio-thumbnail[aria-pressed="true"]{border-color:#22241f}
+    .studio-thumbnail img{aspect-ratio:1;object-fit:cover;width:100%}
+    .studio-product-info{min-width:0}
+    .studio-product-eyebrow{font-size:8px;letter-spacing:.13em;color:#8b9481;margin-bottom:5px}
+    .studio-product-info h4{font-size:18px;line-height:1.35;letter-spacing:-.04em;margin:0 0 7px}
+    .studio-product-subtitle{font-size:10px;color:#92977f;margin:0 0 13px}
+    .studio-price-label{display:block;font-size:8px;color:#a0a38e}
+    .studio-price{font-size:19px;letter-spacing:-.03em;margin-bottom:13px;display:block;font-weight:600}
+    .studio-product-description{font-size:10px;color:#8c927e;line-height:1.8;border-bottom:1px solid #e3e6da;padding-bottom:10px;margin-bottom:12px}
+    .studio-product-description summary{cursor:pointer;font-size:10px;color:#7c846b}
+    .studio-product-description p{margin:7px 0 0}
+    .studio-product-variant-label{display:flex;justify-content:space-between;gap:8px;font-size:9px;color:#92977f;margin-bottom:7px}
+    .studio-variant-buttons{display:flex;gap:5px;flex-wrap:wrap}
+    .studio-variant{border:1px solid #d6dbcf;padding:6px 8px;font-size:9px}
+    .studio-variant[aria-pressed="true"]{background:#25281f;border-color:#25281f;color:white}
+    .studio-variant.sold{color:#939882}
+    .studio-variant.sold[aria-pressed="true"]{color:white;background:#7e856f;border-color:#7e856f}
+    .studio-stock{font-size:9px;color:#718a66;margin:7px 0 12px}
+    .studio-stock.is-sold{color:#a9785a}
+    .studio-promotions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px}
+    .studio-promotion{border:1px solid #e1e4d8;font-size:8px;text-align:center;color:#8c927d}
+    .studio-promotion b{display:block;font-size:8px;font-weight:400;background:#282b21;color:white;padding:4px}
+    .studio-promotion span{display:block;padding:8px 3px}
+    .studio-loyalty{background:#f5f3eb;padding:7px 5px;font-size:8px;color:#8c8064;text-align:center;margin-bottom:12px}
+    .studio-quantity{display:flex;align-items:center;justify-content:space-between;font-size:9px;color:#818972;margin-bottom:10px}
+    .studio-stepper{display:flex;align-items:center;border:1px solid #d7dccf}
+    .studio-stepper button{width:26px;height:27px;font-size:14px}
+    .studio-stepper button:disabled{color:#b7bfab;cursor:default}
+    .studio-stepper output{min-width:23px;text-align:center;font-size:10px}
+    .studio-add-cart{display:block;width:100%;padding:11px 5px;background:#282b21;color:white;font-size:10px;border-radius:1px}
+    .studio-add-cart:disabled{background:#b8bcae;cursor:default}
+    .studio-cart-message{font-size:9px;line-height:1.8;color:#829173;margin:9px 0 0;min-height:30px}
+    .studio-front-tip{font-size:9px;color:#7f8d74;line-height:1.8;margin:12px 2px 0}
+    .studio-search-preview{padding:30px 24px;background:#f7f8f2;min-height:350px}
+    .studio-search-preview .serp-card{min-height:0}
+    .studio-search-preview .serp-title{font-size:16px}
+    .studio-search-preview .serp-desc{font-size:11px}
+    .studio-search-preview .label{font-size:9px;color:#7c8b6f;margin-bottom:18px}
+    .studio-demo.front-focus .studio-layout{grid-template-columns:1fr}
+    .studio-demo.front-focus .studio-admin{display:none}
+    .studio-demo.front-focus .studio-front{width:min(900px,100%);margin:auto}
+    .studio-demo.front-focus .studio-product-grid{padding:32px;gap:38px}
+    .studio-demo.front-focus .studio-main-image{height:350px}
+    .studio-demo.front-focus .studio-product-info h4{font-size:26px}
+    .studio-demo.front-focus .studio-price{font-size:25px}
+    .studio-demo.front-focus .studio-product-description{font-size:12px}
+    .studio-demo.front-focus .studio-product-description summary{font-size:12px}
+    .studio-demo.front-focus .studio-variant{font-size:11px;padding:8px 12px}
+    .studio-demo.front-focus .studio-thumbnail{width:45px}
+    .studio-device.is-mobile .studio-product-grid{grid-template-columns:1fr!important;padding:20px!important;gap:20px!important}
+    .studio-device.is-mobile .studio-main-image{height:220px!important}
+    .studio-device.is-mobile .studio-product-info h4{font-size:21px!important}
+    .studio-device.is-mobile .studio-promotions{grid-template-columns:1fr}
+    @media(max-width:1050px){
+      .studio-layout{grid-template-columns:minmax(265px,.95fr) minmax(0,1.05fr);gap:14px}
+      .studio-demo{padding:20px}
+      .studio-admin-body{padding:17px}
+      .studio-product-grid{grid-template-columns:1fr}
+      .studio-main-image{height:200px}
+      .studio-media-list{gap:5px}
+      .studio-tools button{font-size:9px;padding:7px 9px}
+      .studio-demo.front-focus .studio-product-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:760px){
+      .studio-layout{grid-template-columns:1fr}
+      .studio-admin{max-width:600px;width:100%;margin:auto}
+      .studio-setting-panel{min-height:0}
+      .studio-media-list{grid-template-columns:repeat(5,minmax(0,1fr));max-width:420px}
+      .studio-toolbar{align-items:flex-start}
+      .studio-toolbar h3{font-size:16px}
+      .studio-product-grid{grid-template-columns:1fr 1fr}
+      .studio-front{margin-top:5px}
+      .studio-main-image{height:230px}
+      .studio-tip{margin-top:9px}
+    }
+    @media(max-width:600px){
+      .bench-toolbar{padding-right:0}
+      .demo-tabs{gap:21px;padding-right:15px}
+      .studio-demo{padding:17px 12px}
+      .studio-toolbar{display:block}
+      .studio-tools{margin-top:12px;justify-content:flex-start}
+      .studio-toolbar h3{font-size:16px}
+      .studio-steps{font-size:9px;gap:7px}
+      .studio-admin-brand{padding:0 15px}
+      .studio-admin-body{padding:16px 15px}
+      .studio-admin h4{font-size:17px;margin-bottom:12px}
+      .studio-setting-tabs{gap:4px;margin-bottom:15px}
+      .studio-setting-tab{padding:6px 9px 9px;font-size:10px}
+      .studio-field-label{font-size:10px}
+      .studio-image-actions button{font-size:9px}
+      .studio-admin-footer{padding:12px 15px}
+      .studio-save-status{font-size:8px}
+      .studio-apply{font-size:10px;padding:9px 12px}
+      .studio-front-controls{padding-top:6px}
+      .studio-product-grid,.studio-demo.front-focus .studio-product-grid{grid-template-columns:1fr;padding:20px;gap:20px}
+      .studio-main-image,.studio-demo.front-focus .studio-main-image{height:230px}
+      .studio-product-info h4,.studio-demo.front-focus .studio-product-info h4{font-size:23px}
+      .studio-price,.studio-demo.front-focus .studio-price{font-size:23px}
+      .studio-product-description{font-size:11px}
+      .studio-variant{font-size:10px;padding:7px 10px}
+      .studio-promotions{grid-template-columns:1fr}
+      .studio-thumbnail{width:41px}
+      .studio-search-preview{padding:22px 14px}
+      .studio-seo-field input,.studio-seo-field textarea{font-size:16px}
+      .studio-check{font-size:10px}
+      .studio-front-tip{font-size:8px}
+    }
+    @keyframes shimmer{to{background-position:-200% 0}}
+    .approach-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:90px}
+    .approach-copy p{font-size:13px;line-height:2;color:var(--muted);margin:23px 0 0;max-width:350px}
+    .principle{display:grid;grid-template-columns:32px 1fr;padding:24px 0;border-top:1px solid var(--line);gap:15px}
+    .principle:last-child{border-bottom:1px solid var(--line)}
+    .principle .mono{color:var(--orange);font-size:10px;padding-top:4px}
+    .principle h3{font-size:17px;font-weight:600;margin:0 0 7px;letter-spacing:-.02em}
+    .principle p{font-size:12px;line-height:1.95;margin:0;color:var(--muted);max-width:440px}
+    .archive-note{border-top:1px solid var(--line);padding:34px 0;display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+    .archive-note .label{font-size:10px}
+    .archive-note p{font-size:11px;line-height:1.95;color:var(--muted);margin:0}
+    .note-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font-size:10px}
+    .note-links a,.note-links button{padding:0;border-bottom:1px solid #bebfb2;font-size:10px}
+    .footer{padding:38px 0 26px;border-top:1px solid var(--line)}
+    .footer-top{display:flex;justify-content:space-between;align-items:center;gap:30px}
+    .footer-statement{font-size:clamp(24px,2.8vw,39px);letter-spacing:-.045em;line-height:1.4}
+    .footer-statement span{color:var(--orange)}
+    .back-top{font-size:20px;border:1px solid var(--line);width:48px;height:48px;display:grid;place-items:center;border-radius:50%;flex-shrink:0;transition:background .2s}
+    .back-top:hover{background:var(--ink);color:#fff}
+    .footer-meta{display:flex;justify-content:space-between;gap:25px;margin-top:35px;color:#828478;font-size:9px;letter-spacing:.07em}
+    dialog{border:1px solid #dad8ce;background:var(--paper);padding:35px;width:min(620px,calc(100% - 32px));max-height:85vh;color:var(--ink);border-radius:3px}
+    dialog::backdrop{background:#16181185;backdrop-filter:blur(4px)}
+    dialog h2{font-size:26px}
+    .dialog-close{position:absolute;right:15px;top:12px;font-size:24px;padding:0 7px}
+    dialog p,dialog li{font-size:13px;color:var(--muted);line-height:1.95}
+    dialog ul{padding-left:20px}
+    .dialog-meta{font-size:10px!important;border-top:1px solid var(--line);padding-top:15px}
+    .no-script-note{padding:15px;background:#ede1cf;text-align:center;font-size:12px}
+    @media(min-width:1500px){.hero h1{font-size:90px}.hero-art{min-height:480px}.hero-lead{font-size:16px}}
+    @media(max-width:1100px){
+      .wrap{width:calc(100% - 64px)}
+      .header-meta{margin-left:10px}
+      .hero h1{font-size:65px}
+      .hero-art{min-height:365px}
+      .hero-grid{gap:25px}
+      .hero-lead{font-size:13px}
+      .hero-links{gap:18px}
+      .floating-note{bottom:25px;padding:12px;right:13px}
+      .hero-art:before{font-size:48px}
+      .featured h3{font-size:26px}
+      .project.featured{gap:30px;grid-template-columns:1.2fr 1fr}
+      .demo-explanation{padding:37px 30px}
+      .gallery-stage{padding:25px}
+      .approach-grid{gap:55px}
+      .variant-art{width:82%}
+    }
+    @media(max-width:800px){
+      .wrap{width:calc(100% - 48px)}
+      .header-inner{height:72px;gap:15px}
+      .header-meta{display:none}
+      .main-nav{gap:23px;font-size:12px}
+      .header-action{font-size:10px;padding:8px 11px}
+      .hero{padding-top:36px}
+      .hero-top{margin-bottom:27px}
+      .hero h1{font-size:clamp(48px,7.2vw,63px)}
+      .hero-grid{gap:20px;align-items:start}
+      .hero-art{min-height:310px}
+      .hero-links{flex-wrap:wrap;margin-top:24px}
+      .primary-link{padding:11px 15px;gap:15px;font-size:12px}
+      .text-link{font-size:12px}
+      .hero-note{margin-top:25px;font-size:8px}
+      .floating-note{font-size:9px;bottom:25px;right:10px}
+      .floating-note strong{font-size:12px}
+      .hero-art:before{font-size:37px;left:20px;top:25px;letter-spacing:-2px}
+      .art-index{width:35px;height:35px;right:15px;top:24px;font-size:9px}
+      .art-caption{font-size:8px;bottom:15px;left:16px}
+      .project-context{grid-template-columns:1fr 1fr;margin-top:35px;row-gap:17px}
+      .context-item:last-child{text-align:left}
+      .section{padding:62px 0}
+      .section-head{gap:25px;align-items:flex-start}
+      h2{font-size:30px}
+      .section-intro{font-size:12px;max-width:270px}
+      .project.featured{grid-template-columns:1fr 1fr;gap:25px}
+      .featured .project-cover{aspect-ratio:.92;padding:35px 14px 25px}
+      .featured h3{font-size:25px}
+      .project h3{font-size:22px}
+      .project-desc{font-size:12px}
+      .project-cover{aspect-ratio:1.5}
+      .cover-tag{font-size:8px;top:13px;left:13px}
+      .mini-pdp{grid-template-columns:1fr;gap:0;padding:13px}
+      .mini-gallery{display:none}
+      .mini-copy strong{font-size:20px}
+      .mini-line{height:3px}
+      .mini-copy{font-size:8px}
+      .mini-cta{font-size:8px}
+      .mini-options{margin:13px 0}
+      .variant-art{padding:20px;width:83%}
+      .variant-art strong{font-size:18px}
+      .variant-art .options span{padding:6px 10px}
+      .gift-art{width:84%;gap:7px}
+      .gift-art-body{padding:12px 7px;gap:5px;font-size:8px}
+      .box-icon{width:25px;height:25px}
+      .points-orbit{width:85px;height:85px}
+      .cover4{gap:22px}
+      .flow-art{font-size:8px;min-width:80px}
+      .project:nth-child(4){gap:25px}
+      .gallery-stage{padding:22px 18px}
+      .gallery-main-wrap{height:240px}
+      .demo-explanation{padding:32px 25px}
+      .demo-explanation h3{font-size:24px}
+      .demo-explanation p{font-size:12px}
+      .demo-instruction{font-size:10px}
+      .demo-step{font-size:8px}
+      .demo-tabs{gap:22px}
+      .demo-status{font-size:8px}
+      .variant-stage{padding:24px}
+      .variant-widget{padding:22px}
+      .variant-widget h4{font-size:20px}
+      .variant-option{padding:8px 11px;font-size:10px}
+      .integration-stage{padding:18px}
+      .demo-gift-card p{font-size:8px}
+      .demo-points{font-size:8px}
+      .approach-grid{gap:40px}
+      .archive-note{grid-template-columns:1fr 2fr;gap:25px}
+      .seo-grid{gap:28px;grid-template-columns:1fr 1fr}
+      .seo-preview{padding:18px}
+      .serp-card{padding:20px 18px}
+      .serp-title{font-size:15px}
+      .project.seo-project{gap:25px}
+      .cover5{padding:38px 20px 24px}
+      .audit-art{padding:18px}
+    }
+    @media(max-width:600px){
+      html{scroll-padding-top:84px}
+      .wrap{width:calc(100% - 40px)}
+      .header-inner{height:66px}
+      .wordmark{font-size:27px}
+      .header-action{margin-left:auto}
+      .menu-toggle{display:block;width:33px;height:33px;padding:6px}
+      .menu-toggle span{display:block;width:21px;height:1px;background:var(--ink);margin:6px 0;transition:transform .2s}
+      .menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+      .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+      .main-nav{display:none;position:absolute;left:0;right:0;top:66px;background:var(--paper);border-bottom:1px solid var(--line);padding:15px 20px;font-size:14px;justify-content:space-between;box-shadow:0 10px 20px #24251f0b}
+      .main-nav.open{display:flex}
+      .hero{padding-top:29px;padding-bottom:12px}
+      .hero-top{margin-bottom:26px}
+      .eyebrow{font-size:9px;gap:8px}
+      .edition{font-size:8px}
+      .tiny-star{font-size:19px}
+      .hero-grid{grid-template-columns:1fr;gap:30px}
+      .hero h1{font-size:clamp(49px,11.4vw,67px);margin-bottom:22px;line-height:1.24;letter-spacing:-.065em}
+      .hero h1 em:after{height:4px;bottom:-4px}
+      .hero-lead{font-size:13px;max-width:330px}
+      .hero-links{margin-top:24px;gap:24px}
+      .primary-link{padding:12px 17px;gap:24px}
+      .hero-note{margin-top:23px;display:none}
+      .hero-art{min-height:315px}
+      .hero-product{width:69%;margin-top:20px}
+      .hero-art:before{font-size:48px;left:24px}
+      .floating-note{bottom:32px;right:20px;padding:13px 15px}
+      .floating-note strong{font-size:14px}
+      .art-caption{left:22px;bottom:18px}
+      .art-index{right:22px;width:39px;height:39px}
+      .project-context{gap:18px;margin-top:27px;padding-top:19px}
+      .context-item p{font-size:11px;margin-top:4px}
+      .context-item .label{font-size:8px}
+      .section{padding:54px 0}
+      .work-section{padding-top:49px}
+      .section-head{display:block;margin-bottom:24px}
+      .section-kicker{font-size:9px;margin-bottom:14px;gap:12px}
+      h2{font-size:29px}
+      .section-intro{margin-top:19px;max-width:335px}
+      .filter-bar{display:block;padding-top:14px;margin-bottom:22px}
+      .filters{gap:3px;justify-content:space-between}
+      .filter{padding:6px 9px;font-size:10px}
+      .filter small{font-size:8px;margin-left:3px}
+      .result-count{display:block;font-size:8px;margin-top:12px}
+      .projects{display:block}
+      .project,.project.featured,.project:nth-child(4){display:block;padding:0 0 31px;margin-bottom:29px;border-bottom:1px solid var(--line);border-top:0}
+      .project:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+      .featured .project-cover,.project-cover{aspect-ratio:1.44;margin-bottom:20px}
+      .featured .project-cover{padding:42px 25px 26px}
+      .mini-pdp{grid-template-columns:1fr .85fr;padding:17px;gap:13px}
+      .mini-gallery{display:block}
+      .mini-copy strong{font-size:15px}
+      .mini-copy{font-size:7px}
+      .mini-options{margin:10px 0}
+      .mini-cta{font-size:6px}
+      .featured h3,.project h3{font-size:24px;margin-bottom:11px}
+      .project-desc{font-size:12px;margin-bottom:15px}
+      .tags{margin-bottom:13px}
+      .project-topline{font-size:9px;margin-bottom:8px}
+      .tags span{font-size:8px}
+      .case-details{margin-top:14px}
+      .case-details summary{font-size:11px;padding:12px 0}
+      .variant-art{width:78%;padding:25px}
+      .variant-art strong{font-size:23px}
+      .variant-art .options span{padding:8px 15px;font-size:10px}
+      .gift-art{width:80%;gap:12px}
+      .gift-art-title{font-size:10px}
+      .gift-art-body{padding:24px 8px;font-size:9px}
+      .box-icon{width:34px;height:34px}
+      .cover4{gap:37px}
+      .points-orbit{width:100px;height:100px}
+      .flow-art{font-size:9px;min-width:100px}
+      .project:nth-child(4) .project-cover{margin-bottom:20px}
+      .project.seo-project{display:block;padding:0 0 31px;border-top:0;border-bottom:0;margin-bottom:0}
+      .project.seo-project .project-cover{margin-bottom:20px}
+      .cover5{padding:40px 25px 25px}
+      .audit-art{padding:20px}
+      .audit-art-line{font-size:9px}
+      .seo-grid{display:block}
+      .seo-section{padding-top:8px}
+      .seo-preview{padding:21px;margin:22px 0 28px}
+      .serp-card{min-height:0}
+      .serp-title{font-size:16px}
+      .seo-log-row{grid-template-columns:25px 1fr;padding:20px 0}
+      .seo-log-row h3{font-size:15px}
+      .seo-log-row p{font-size:11px}
+      .audit-record{padding:17px}
+      .audit-metrics{gap:12px}
+      .audit-metrics strong{font-size:19px}
+      .audit-note{font-size:9px;margin-top:20px}
+      .playground{padding:50px 0 45px}
+      .playground .section-intro{max-width:340px}
+      .bench-toolbar{padding:0 15px;gap:5px}
+      .demo-tabs{gap:21px}
+      .demo-tab{font-size:11px;padding:17px 0}
+      .demo-status{display:none}
+      .demo-panel{min-height:0}
+      .gallery-demo,.variant-demo,.integration-demo{grid-template-columns:1fr}
+      .gallery-stage{padding:22px 23px}
+      .gallery-main-wrap{height:250px}
+      .gallery-thumbnails{margin-top:17px;gap:8px}
+      .thumbnail{width:45px}
+      .gallery-counter{right:-3px}
+      .demo-explanation{padding:26px}
+      .demo-step{margin-bottom:13px}
+      .demo-explanation h3{font-size:24px;margin-bottom:14px}
+      .demo-explanation p{font-size:12px;margin-bottom:18px}
+      .demo-instruction{font-size:10px;padding-top:13px}
+      .demo-bottom{display:block}
+      .demo-bottom p{font-size:9px}
+      .demo-bottom .mono{display:block;margin-top:10px;font-size:8px}
+      .variant-stage{padding:25px}
+      .variant-widget{padding:26px}
+      .integration-stage{padding:24px 17px}
+      .demo-gift-card p{font-size:9px}
+      .demo-points{font-size:9px}
+      .approach-grid{display:block}
+      .approach-copy p{font-size:12px;margin:19px 0 27px}
+      .principle{padding:21px 0;grid-template-columns:25px 1fr;gap:12px}
+      .principle h3{font-size:16px}
+      .principle p{font-size:11px}
+      .archive-note{display:block;padding:27px 0}
+      .archive-note .label{margin-bottom:12px}
+      .archive-note p{font-size:10px}
+      .note-links{gap:18px}
+      .footer{padding-top:28px}
+      .footer-statement{font-size:27px;max-width:260px}
+      .back-top{width:41px;height:41px}
+      .footer-meta{font-size:8px;margin-top:26px;gap:15px;align-items:flex-end}
+      .footer-meta span:last-child{max-width:120px;text-align:right}
+      dialog{padding:28px 24px}
+      dialog h2{font-size:24px}
+      dialog p,dialog li{font-size:12px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+    @media print{
+      @page{size:A4;margin:15mm}
+      body{background:#fff;font-size:11px;color:#222}
+      .wrap{width:100%}
+      .site-header{position:static;background:white;backdrop-filter:none}
+      .header-inner{height:45px}
+      .main-nav,.header-action,.menu-toggle,.hero-links,.filter-bar,.playground,.back-top,.note-links,.hero-note,dialog{display:none!important}
+      .hero{padding:25px 0}
+      .hero-top{margin-bottom:15px}
+      .hero h1{font-size:46px}
+      .hero-lead{font-size:11px}
+      .hero-art{min-height:240px}
+      .hero-grid{grid-template-columns:1fr 1fr}
+      .section{padding:30px 0}
+      .projects{display:block}
+      .project,.project.featured,.project:nth-child(4){display:grid!important;grid-template-columns:1fr 1.15fr;gap:25px;padding:20px 0;margin:0;border-bottom:1px solid #ddd;border-top:0;break-inside:avoid}
+      .project[hidden]{display:grid!important}
+      .project-cover,.featured .project-cover,.project:nth-child(4) .project-cover{aspect-ratio:1.3!important;margin:0!important}
+      .project h3,.featured h3{font-size:21px}
+      .project-desc{font-size:11px}
+      .case-details{display:none}
+      .project-context{margin-top:22px}
+      .approach-grid{grid-template-columns:1fr 1.5fr;gap:30px}
+      .section-head h2,.approach-copy h2{font-size:28px}
+      .footer-statement{font-size:28px}
+      .hero-art,.project-cover,.mini-header,.mini-cta,.variant-art,.options span,.gift-art-title,.cover4,.points-orbit{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    }
+  </style>
+<link rel="canonical" href="https://jihsuan.github.io/portfolio/mova.html"><meta property="og:title" content="MOVA 網站作品 | 吳季璿 Jihsuan Wu"><meta property="og:type" content="website"><meta property="og:url" content="https://jihsuan.github.io/portfolio/mova.html"><meta property="og:image" content="https://jihsuan.github.io/portfolio/assets/mova/image-1303950b894118.webp"><meta property="og:description" content="商品頁改版、互動優化、App 整合與 SEO 整理。"><link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/css/mova.css"><script src="assets/js/site.js" defer></script></head>
+<body id="top" class="pf-site mova-page">
+  
+  <noscript><div class="no-script-note">案例內容仍可閱讀；開啟 JavaScript 後可操作互動展示與分類篩選。</div></noscript>
+  <a class="pf-skip" href="#main-content">跳到主要內容</a>
+    <header class="pf-header"><div class="pf-header-inner pf-wrap">
+      <a class="pf-wordmark" href="index.html" aria-label="吳季璿 Jihsuan Wu，回到首頁">jihsuan<span>.</span></a>
+      <span class="pf-brand-note">VISUAL DESIGN<br>&amp; CREATIVE PLANNING</span>
+      <button class="pf-menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-navigation">選單</button>
+      <nav class="pf-nav" id="portfolio-navigation" aria-label="作品集主要導覽"><a href="index.html">學經歷與專長</a><a href="photography.html">攝影作品</a><a href="graphic-design.html">平面作品<span class="pf-coming-label">準備中</span></a><a href="mova.html" aria-current="page">MOVA 網頁作品</a></nav>
+    </div></header>
+  <div class="pf-case-nav pf-wrap"><span>MOVA / SHOPIFY</span><nav aria-label="MOVA 案例內容"><a href="#work">改版案例</a><a href="#seo">SEO 整理</a><a href="#interaction">互動展示</a><a href="https://jihsuan.github.io/portfolio/mova-store/index.html">商城保存版</a><button type="button" data-print>列印案例</button></nav></div><main id="main-content">
+    <!-- 編輯起點：姓名、定位與首頁文案。圖片已嵌入，不依賴原站。 -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <div class="eyebrow label"><span class="tiny-star" aria-hidden="true">✳</span> E-COMMERCE DESIGN &amp; DEVELOPMENT</div>
+        <span class="edition mono">VOL. 01 / 2026</span>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">MOVA，<br>從畫面到<em>購物體驗。</em></h1>
+          <p class="hero-lead">以 MOVA 台灣官網為主要案例，<br>整理 Shopify 商品頁改版、互動優化、<br>App 整合與 SEO 內容。</p>
+          <div class="hero-links">
+            <a class="primary-link" href="#work">探索改版案例 <span aria-hidden="true"></span></a>
+            <a class="text-link" href="#interaction">操作後台與商品頁 <span aria-hidden="true"></span></a>
+          </div>
+          <p class="hero-note mono">VISUAL THINKING. FUNCTIONAL DETAILS. CONTINUOUS ITERATION.</p>
+        </div>
+        <div class="hero-art">
+          <div class="art-index mono" aria-hidden="true">01—06</div>
+          <img class="hero-product" src="assets/mova/image-1303950b894118.webp" alt="MOVA LR10 Prime 白色商品，作為商品頁改版案例的視覺主體" width="1000" height="1000" fetchpriority="high">
+          <div class="art-caption mono">MOVA TW<br>PRODUCT EXPERIENCE / SHOPIFY</div>
+          <div class="floating-note"><span class="dot"></span>THE DETAILS MATTER<strong>讓每一次點擊，更順手。</strong></div>
+        </div>
+      </div>
+      <div class="project-context" aria-label="作品集範圍">
+        <div class="context-item"><div class="label">PROJECT</div><p>MOVA 台灣官網</p></div>
+        <div class="context-item"><div class="label">FOCUS</div><p>商品頁改版 · 互動設計 · SEO</p></div>
+        <div class="context-item"><div class="label">TOOLKIT</div><p>Shopify / Liquid / CSS / JavaScript</p></div>
+        <div class="context-item"><div class="label">COLLECTION</div><p>精選 Shopify 改版案例</p></div>
+      </div>
+    </section>
+
+    <section class="section work-section wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <div><div class="section-kicker label"> SELECTED ITERATIONS</div><h2 id="work-title">改版的價值，<br>藏在細節裡。</h2></div>
+        <p class="section-intro">從頁面設計、功能整合到 SEO 基礎整理，<br>以六個切入點呈現專案成果，<br>也保留實際商城的瀏覽體驗。</p>
+      </div>
+      <div class="filter-bar">
+        <div class="filters" role="group" aria-label="依案例類型篩選">
+          <button class="filter" data-filter="all" aria-pressed="true" type="button">全部案例<small>06</small></button>
+          <button class="filter" data-filter="layout" aria-pressed="false" type="button">頁面設計<small>02</small></button>
+          <button class="filter" data-filter="interaction" aria-pressed="false" type="button">互動優化<small>01</small></button>
+          <button class="filter" data-filter="integration" aria-pressed="false" type="button">App 整合<small>02</small></button>
+          <button class="filter" data-filter="seo" aria-pressed="false" type="button">SEO<small>01</small></button>
+        </div>
+        <span class="result-count mono" role="status" id="filter-count">SHOWING 06 ITERATIONS</span>
+      </div>
+      <!-- 案例內容：可逐案加入上線截圖、前後對照、日期與個人分工。 -->
+      <div class="projects" id="projects">
+        <article class="project featured" data-category="layout">
+          <div class="project-cover cover1" aria-label="商品頁版面重製示意">
+            <span class="cover-tag mono">PRODUCT PAGE / UI RECONSTRUCTION</span>
+            <div class="mini-browser" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span>mova / product experience</span></div>
+              <div class="mini-header">MOVA<span>PRODUCT / SHOP / ABOUT</span></div>
+              <div class="mini-pdp">
+                <div class="mini-gallery">
+                  <img class="mini-image" src="assets/mova/image-1303950b894118.webp" alt="" width="1000" height="1000" loading="lazy">
+                  <div class="mini-thumbs"><img src="assets/mova/image-c5a53bcbdfa222.webp" alt="" width="760" height="760" loading="lazy"><img src="assets/mova/image-6f505ec7a69c22.webp" alt="" width="760" height="760" loading="lazy"><img src="assets/mova/image-099f4643132b32.webp" alt="" width="760" height="760" loading="lazy"><img src="assets/mova/image-5700cfb00fd911.webp" alt="" width="760" height="760" loading="lazy"></div>
+                </div>
+                <div class="mini-copy"><strong>MOVA<br>LR10 Prime</strong><div>超淨智慧大容量貓砂機</div><div class="mini-line"></div><div class="mini-line short"></div><div class="mini-options"><b>白色</b></div><div class="mini-gift"><span>GIFT</span> 贈品資訊</div><div class="mini-gift"><span>POINTS</span> 會員積分</div><div class="mini-cta">商品購買操作</div></div>
+              </div>
+            </div>
+            <span class="preview-caption mono">版面重製示意 / 非原站截圖</span>
+          </div>
+          <div class="project-content">
+            <div class="project-topline"><span class="index mono">01</span><span>PAGE DESIGN</span><span>／</span><span>實作紀錄</span></div>
+            <h3>重新安排商品頁，<br>讓資訊各就各位。</h3>
+            <p class="project-desc">以自訂商品圖集串起主圖與縮圖，整理商品名稱、描述及購買區的閱讀層級，並處理桌機與手機的版面配置。</p>
+            <div class="tags"><span>UI Layout</span><span>Liquid</span><span>Metafields</span><span>RWD</span></div>
+            <details class="case-details">
+              <summary>展開改版細節 <span aria-hidden="true">＋</span></summary>
+              <div class="detail-body">
+                <h4>設計課題</h4><p>商品圖片、說明與購買操作需要形成清楚的閱讀順序，同時保留不同商品的圖集彈性。</p>
+                <h4>實作內容</h4><p>透過 <code>custom.product_gallery</code> 讀取圖片資料，建立主圖與縮圖切換、描述展開／收合及響應式配置。樣式與行為限定在商品頁範圍，並整理重複 CSS／JavaScript。</p>
+                <h4>設計重點</h4><p>以商品資料管理圖集內容，保留依不同商品調整圖片的彈性；描述展開與收合，則讓長篇資訊有清楚的閱讀節奏。</p>
+                <p class="detail-source">PROJECT SCOPE / 商品頁版型、圖集管理、資訊層級與響應式配置。</p>
+                <a class="text-link" href="#interaction" data-open-studio="gallery">操作圖集設定與前台預覽 </a>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project" data-category="interaction">
+          <div class="project-cover cover2" aria-label="規格按鈕與選取狀態示意">
+            <span class="cover-tag mono">VARIANT / STATE SYNC</span>
+            <div class="variant-art" aria-hidden="true">
+              <div class="art-label"><span>PRODUCT OPTIONS</span><span></span></div>
+              <strong>選擇，應該很直覺。</strong>
+              <div class="options"><span>選項 A</span><span>選項 B</span></div>
+              <div class="sync-line"><span><i class="sync-dot"></i>狀態已同步</span><span>UI ↔ SELECT</span></div>
+            </div>
+            <span class="preview-caption mono">互動概念示意</span>
+          </div>
+          <div class="project-content">
+            <div class="project-topline"><span class="index mono">02</span><span>INTERACTION</span><span>／</span><span>實作紀錄</span></div>
+            <h3>看得懂的規格，<br>同步正確的商品狀態。</h3>
+            <p class="project-desc">把原生規格選單轉成清楚的按鈕介面，保留底層選取事件，並連動圖片、價格、SKU 與可購買狀態。</p>
+            <div class="tags"><span>Variant UI</span><span>JavaScript</span><span>State Sync</span></div>
+            <details class="case-details">
+              <summary>展開改版細節 <span aria-hidden="true">＋</span></summary>
+              <div class="detail-body">
+                <h4>設計課題</h4><p>客製規格按鈕除了要清楚呈現選項，也需要和 Shopify 既有商品選取邏輯維持一致。</p>
+                <h4>實作內容</h4><p>同步原生 select 的值與 <code>input</code>／<code>change</code> 事件，更新選取樣式與規格文字，並處理 variant 圖片及商品狀態。</p>
+                <h4>設計重點</h4><p>讓操作外觀與商品狀態一起更新，處理選取、文字回饋與售罄等不同情境。下方互動區可操作獨立重製的示範版本。</p>
+                <p class="detail-source">PROJECT SCOPE / 規格介面、事件同步與商品狀態處理。</p>
+                <a class="text-link" href="#interaction" data-open-studio="product">操作商品頁與購物流程 </a>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project" data-category="integration">
+          <div class="project-cover cover3" aria-label="贈品與加價購雙欄卡片示意">
+            <span class="cover-tag mono">PROMOTION / APP INTEGRATION</span>
+            <div class="gift-art" aria-hidden="true">
+              <div class="gift-art-card"><div class="gift-art-title">買就送</div><div class="gift-art-body"><svg class="box-icon" viewbox="0 0 40 40"><path d="M5 13 20 5 35 13 20 21Z M5 13V29L20 37 35 29V13 M20 21V37 M12 9 27 17V24"></path></svg><span>贈品<br>資訊卡片</span></div></div>
+              <div class="gift-art-card"><div class="gift-art-title">加價購</div><div class="gift-art-body"><svg class="box-icon" viewbox="0 0 40 40"><rect x="6" y="12" width="28" height="24"></rect><path d="M4 12H36V19H4Z M20 12V36 M20 12C7 12 8 1 15 5L20 12C33 12 32 1 25 5Z"></path></svg><span>加購<br>資訊卡片</span></div></div>
+            </div>
+            <span class="preview-caption mono">介面重製示意</span>
+          </div>
+          <div class="project-content">
+            <div class="project-topline"><span class="index mono">03</span><span>APP INTEGRATION</span><span>／</span><span>實作紀錄</span></div>
+            <h3>把促銷模組，<br>整理成一致的購物語言。</h3>
+            <p class="project-desc">整理第三方贈品與加價購的標題、文字和卡片樣式，以桌機雙欄、手機單欄配置，納入商品頁的視覺節奏。</p>
+            <div class="tags"><span>Gift &amp; Add-on</span><span>Responsive UI</span><span>MutationObserver</span></div>
+            <details class="case-details">
+              <summary>展開改版細節 <span aria-hidden="true">＋</span></summary>
+              <div class="detail-body">
+                <h4>設計課題</h4><p>第三方促銷內容可能在頁面完成後才載入，介面樣式與資訊名稱仍需和商品頁保持一致。</p>
+                <h4>實作內容</h4><p>針對 <code>#sca-gift-thumbnail</code> 整理卡片、黑色標題列與活動文案，辨識「買就送」與「加價購」，並監聽動態內容的變化。</p>
+                <h4>設計重點</h4><p>以一致的標題列、卡片與間距，整合不同來源的促銷資訊，同時處理雙欄到單欄的閱讀轉換。</p>
+                <p class="detail-source">PROJECT SCOPE / 促銷卡片、活動文字、動態內容與手機版配置。</p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="project" data-category="integration">
+          <div class="project-cover cover4" aria-label="購買資訊、贈品與積分的閱讀順序示意">
+            <span class="cover-tag mono">LOYALTY / INFORMATION FLOW</span>
+            <div class="points-orbit" aria-hidden="true"><span>POINTS</span></div>
+            <div class="flow-art" aria-hidden="true"><span>商品資訊</span><span>贈品 / 加價購</span><span class="active">會員積分 </span><span>購買操作</span></div>
+          </div>
+          <div class="project-content">
+            <div class="project-topline"><span class="index mono">04</span><span>APP INTEGRATION</span><span>／</span><span>實作紀錄</span></div>
+            <h3>讓會員積分，<br>回到購買決策的脈絡。</h3>
+            <p class="project-desc">調整 Flits 積分資訊的位置與對齊，安排在贈品區後方，讓不同 App 的內容能依同一個閱讀順序出現。</p>
+            <div class="tags"><span>Flits</span><span>DOM Integration</span><span>Information Flow</span></div>
+            <details class="case-details">
+              <summary>展開改版細節 <span aria-hidden="true">＋</span></summary>
+              <div class="detail-body">
+                <h4>設計課題</h4><p>商品頁同時包含商品、贈品與會員資訊，需要協調不同來源區塊的呈現位置。</p>
+                <h4>實作內容</h4><p>定位 <code>.flits-product-page-points</code>，在贈品內容載入後調整區塊順序，處理內容置中及節點監測。</p>
+                <h4>設計重點</h4><p>以「贈品／加價購  積分  購買操作」連接促銷與會員資訊，協調第三方模組的閱讀順序。</p>
+                <p class="detail-source">PROJECT SCOPE / Flits 積分位置、內容對齊與動態節點整合。</p>
+              </div>
+            </details>
+          </div>
+        </article>
+        <article class="project seo-project" data-category="seo">
+          <div class="project-cover cover5" aria-label="SEO 基礎整理的三個工作面向">
+            <span class="cover-tag mono">SEO / AUDIT &amp; CONTENT HYGIENE</span>
+            <div class="audit-art" aria-hidden="true">
+              <div class="audit-art-head"><span>SEARCH FOUNDATIONS</span><span>SEO / CONTENT</span></div>
+              <div class="audit-art-line"><span>斷鏈與內容入口</span><strong>Redirects <span class="arrow"></span></strong></div>
+              <div class="audit-art-line"><span>頁面標題與描述</span><strong>Title &amp; Meta <span class="arrow"></span></strong></div>
+              <div class="audit-art-line"><span>圖片替代文字</span><strong>Alt Text <span class="arrow"></span></strong></div>
+            </div>
+            <span class="preview-caption mono">CONTENT CLARITY / SEARCH FOUNDATIONS</span>
+          </div>
+          <div class="project-content">
+            <div class="project-topline"><span class="index mono">05</span><span>SEO FOUNDATION</span><span>／</span><span>內容與搜尋入口</span></div>
+            <h3>把 SEO 基礎，<br>落實到網站內容裡。</h3>
+            <p class="project-desc">從斷鏈修正、HTML Sitemap，到頁面標題、描述與圖片替代文字，把基礎檢查轉成網站中可見的具體調整。</p>
+            <div class="tags"><span>On-page SEO</span><span>Redirects</span><span>Alt Text</span><span>SEOWILL</span></div>
+            <a class="text-link" href="#seo">查看 SEO 整理案例 <span aria-hidden="true"></span></a>
+          </div>
+        </article>
+        <article class="project seo-project store-project" data-category="layout">
+          <div class="project-cover cover6" aria-label="MOVA 商城實際頁面的保存版入口">
+            <span class="cover-tag mono">MOVA SHOP / STOREFRONT ARCHIVE</span>
+            <div class="store-browser" aria-hidden="true">
+              <div class="browser-bar"><i></i><i></i><i></i><span>mova / preserved storefront</span></div>
+              <div class="store-browser-header">MOVA</div>
+              <img src="assets/mova/image-4681e35b430caa.webp" alt="" loading="lazy" width="1280" height="600">
+              <div class="store-browser-footer"><span>商城首頁</span><span>商品分類</span><span>商品頁面</span><span>內容瀏覽</span></div>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-topline"><span class="index mono">06</span><span>STOREFRONT ARCHIVE</span><span>／</span><span>專案實站瀏覽</span></div>
+            <h3>讓實際頁面，<br>持續被看見。</h3>
+            <p class="project-desc">保存 MOVA 商城首頁、分類與商品頁，保留品牌視覺、商品資訊與原有瀏覽路徑。進入商城存檔，查看當時實際的頁面配置與內容。</p>
+            <div class="tags"><span>GemPages</span><span>Shopify</span><span>Storefront</span><span>Website Archive</span></div>
+            <a class="text-link" href="https://jihsuan.github.io/portfolio/mova-store/index.html" data-archive-route="index.html">瀏覽 MOVA 商城存檔 <span aria-hidden="true"></span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section seo-section wrap" id="seo" aria-labelledby="seo-title">
+      <div class="section-head">
+        <div><div class="section-kicker label"> SEO FOUNDATION</div><h2 id="seo-title">畫面以外，<br>也整理被找到的入口。</h2></div>
+        <p class="section-intro">從網址、搜尋摘要到圖片語意，<br>把視覺之外的內容細節，<br>一起納入電商網站的設計與維護。</p>
+      </div>
+      <div class="seo-grid">
+        <div>
+          <div class="seo-preview">
+            <div class="seo-preview-toolbar">
+              <span class="seo-preview-label mono">PAGE METADATA PREVIEW</span>
+              <div class="seo-switch" role="group" aria-label="選擇中繼資料預覽頁面"><button type="button" data-seo-page="home" aria-pressed="true">首頁</button><button type="button" data-seo-page="product" aria-pressed="false">商品頁</button></div>
+            </div>
+            <div class="serp-card" aria-live="polite" aria-atomic="true">
+              <div class="serp-identity"><div class="serp-icon" aria-hidden="true">M</div><p>MOVA 台灣官網<br><span id="seo-url">tw.mova.tech</span></p></div>
+              <h3 class="serp-title" id="seo-page-title">MOVA 智慧家電｜掃地機器人、洗地機、寵物家電與個人護理
+ – MOVA TW</h3>
+              <p class="serp-desc" id="seo-page-description">MOVA 提供掃拖機器人、洗地機、除蟎機、寵物照護與個人護理等智慧家電，結合 AI 智慧科技、高效清潔與美學設計，打造更輕鬆便利的智慧生活。</p>
+            </div>
+            <p class="seo-preview-note">依官網頁面中繼資料製作的搜尋外觀示意。資料快照：2026/10/28。</p>
+          </div>
+          <div class="audit-record">
+            <div class="label">IMAGE ALT TEXT / 圖片替代文字整理範圍</div>
+            <div class="audit-metrics"><div><span>商品系列主圖</span><strong>6 <small>個系列</small></strong></div><div><span>公開部落格文章</span><strong>2 <small>篇文章</small></strong></div></div>
+          </div>
+          <p class="audit-note">用具體的內容整理範圍呈現 SEO 工作，讓設計細節延伸到圖片的文字說明與網站資訊結構。</p>
+        </div>
+        <div>
+          <div class="seo-log">
+            <div class="seo-log-row"><span class="mono">01</span><div><h3>斷鏈檢查與重新導向</h3><p>手動檢查失效連結並修正重新導向，將原本中斷的連結重新接回正確的內容入口。</p></div></div>
+            <div class="seo-log-row"><span class="mono">02</span><div><h3>HTML Sitemap 與內容入口</h3><p>建立 HTML 網站地圖，將網站內容整理成明確的連結入口，補足頁面之間的資訊導覽。</p></div></div>
+            <div class="seo-log-row"><span class="mono">03</span><div><h3>首頁與商品頁中繼資料</h3><p>整理首頁 SEO title、meta description 與部分商品頁中繼資料，調整頁面摘要所使用的文字與品牌資訊。</p></div></div>
+            <div class="seo-log-row"><span class="mono">04</span><div><h3>商品系列與文章圖片 Alt</h3><p>補齊 6 個商品系列主圖及 2 篇公開部落格文章的圖片替代文字，讓圖片內容也有清楚的文字說明。</p></div></div>
+          </div>
+          <p class="audit-note">設計思考：讓網址、頁面摘要與圖片語意彼此對應，把品牌內容的一致性延伸到搜尋入口。</p>
+          <a class="text-link" href="#interaction" data-open-studio="seo">操作 SEO 設定與摘要預覽 </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="playground" id="interaction" aria-labelledby="interaction-title">
+      <div class="wrap">
+        <div class="section-head playground-head">
+          <div><div class="section-kicker label"> INTERACTION PLAYGROUND</div><h2 id="interaction-title">不只看畫面，<br><span class="accent">試一次就懂。</span></h2></div>
+          <p class="section-intro">從後台設定，到前台操作。<br>調整圖集、模組與 SEO 摘要，<br>再親自體驗商品頁的互動細節。</p>
+        </div>
+        <div class="workbench">
+          <div class="bench-toolbar">
+            <div class="demo-tabs" role="tablist" aria-label="互動展示類型">
+              <button class="demo-tab" id="tab-studio" role="tab" aria-selected="true" aria-controls="panel-studio" tabindex="0" data-demo="studio" type="button">後台與商品頁</button>
+              <button class="demo-tab" id="tab-gallery" role="tab" aria-selected="false" aria-controls="panel-gallery" tabindex="-1" data-demo="gallery" type="button">圖集切換</button>
+              <button class="demo-tab" id="tab-variant" role="tab" aria-selected="false" aria-controls="panel-variant" tabindex="-1" data-demo="variant" type="button">規格同步</button>
+              <button class="demo-tab" id="tab-integration" role="tab" aria-selected="false" aria-controls="panel-integration" tabindex="-1" data-demo="integration" type="button">區塊整合</button>
+            </div>
+            <span class="demo-status mono">INTERACTIVE RECONSTRUCTION</span>
+          </div>
+          <div class="demo-panel studio-demo" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio" tabindex="0">
+            <div class="studio-toolbar">
+              <div><div class="studio-kicker mono">ADMIN TO STOREFRONT / 專案流程重製</div><h3>從一個設定，看見前台的變化。</h3></div>
+              <div class="studio-tools"><button type="button" id="studio-reset">↻ 重設 Demo</button><button type="button" id="studio-focus" aria-pressed="false">放大前台預覽 </button></div>
+            </div>
+            <div class="studio-steps"><b>01 調整後台內容</b><i aria-hidden="true"></i><b>02 套用到前台</b><i aria-hidden="true"></i><b>03 操作商品頁</b></div>
+            <div class="studio-layout">
+              <div class="studio-admin">
+                <div class="studio-admin-brand"><strong>MOVA / 商品管理</strong><span>互動重製介面</span></div>
+                <div class="studio-admin-body">
+                  <div class="studio-breadcrumb">商品 / LR10 Prime / 內容設定</div>
+                  <h4>商品頁設定</h4>
+                  <div class="studio-setting-tabs" role="tablist" aria-label="後台設定類型">
+                    <button class="studio-setting-tab" type="button" role="tab" id="studio-tab-gallery" aria-selected="true" aria-controls="studio-setting-gallery" tabindex="0" data-studio-setting="gallery">商品圖集</button>
+                    <button class="studio-setting-tab" type="button" role="tab" id="studio-tab-modules" aria-selected="false" aria-controls="studio-setting-modules" tabindex="-1" data-studio-setting="modules">購買資訊</button>
+                    <button class="studio-setting-tab" type="button" role="tab" id="studio-tab-seo" aria-selected="false" aria-controls="studio-setting-seo" tabindex="-1" data-studio-setting="seo">SEO 摘要</button>
+                  </div>
+                  <div class="studio-setting-panel" id="studio-setting-gallery" role="tabpanel" aria-labelledby="studio-tab-gallery" tabindex="0">
+                    <div class="studio-field-label">自訂商品圖集<span class="studio-field-code">custom.product_gallery</span></div>
+                    <div class="studio-media-list" id="studio-media-list" role="group" aria-label="後台圖集圖片"></div>
+                    <div class="studio-image-actions"><button type="button" id="studio-set-main">設為主圖</button><button type="button" id="studio-move-prev"> 往前</button><button type="button" id="studio-move-next">往後 </button></div>
+                    <p class="studio-selection" id="studio-selection" role="status">已選第 1 張圖片 · 目前主圖</p>
+                    <p class="studio-tip">點選圖片後調整順序，再按「套用到前台」，查看商品頁的主圖與縮圖排列。</p>
+                  </div>
+                  <div class="studio-setting-panel" id="studio-setting-modules" role="tabpanel" aria-labelledby="studio-tab-modules" tabindex="0" hidden>
+                    <div class="studio-field-label">購買資訊模組</div>
+                    <label class="studio-check" for="studio-show-promotions"><span>贈品／加價購<small>促銷卡片與黑色標題列</small></span><input type="checkbox" id="studio-show-promotions" checked></label>
+                    <label class="studio-check" for="studio-show-points"><span>會員積分<small>安排在促銷資訊後方</small></span><input type="checkbox" id="studio-show-points" checked></label>
+                    <p class="studio-tip">調整顯示項目後套用，觀察商品頁如何維持一致的資訊順序。</p>
+                  </div>
+                  <div class="studio-setting-panel" id="studio-setting-seo" role="tabpanel" aria-labelledby="studio-tab-seo" tabindex="0" hidden>
+                    <label class="studio-seo-field" for="studio-seo-title">頁面標題<input id="studio-seo-title" type="text" maxlength="100" value="MOVA LR10 Prime 超淨智慧大容量貓砂機(喵星艙) – MOVA TW"><span class="studio-field-count"><span>SEO title</span><output id="studio-title-count" for="studio-seo-title"></output></span></label>
+                    <label class="studio-seo-field" for="studio-seo-description">中繼描述<textarea id="studio-seo-description" maxlength="240" rows="3">MOVA打造專為貓咪設計的智慧貓砂機，具備多重安全防夾感應、自動雙艙除臭淨化，搭配APP遠端監測健康，11L大容量集便盒最長可15天免鏟屎，為喵星人打造舒適、無味的乾爽空間。</textarea><span class="studio-field-count"><span>Meta description</span><output id="studio-description-count" for="studio-seo-description"></output></span></label>
+                    <p class="studio-tip">編輯標題與描述，套用後查看搜尋外觀示意。</p>
+                  </div>
+                </div>
+                <div class="studio-admin-footer"><span class="studio-save-status" id="studio-save-status" role="status">已載入示範設定</span><button class="studio-apply" type="button" id="studio-apply">套用到前台 </button></div>
+              </div>
+              <div class="studio-front">
+                <div class="studio-front-controls"><span class="studio-front-label" id="studio-preview-label">前台商品頁 · 可直接操作</span><div class="view-switch" role="group" aria-label="商品頁展示寬度"><button type="button" data-studio-view="desktop" aria-pressed="true">桌機</button><button type="button" data-studio-view="mobile" aria-pressed="false">手機</button></div></div>
+                <div class="studio-device" id="studio-device">
+                  <div id="studio-product-preview">
+                    <div class="studio-shop-header"><strong>MOVA</strong><span>展示購物車 <b id="studio-cart-count" aria-label="展示購物車商品數">0</b></span></div>
+                    <div class="studio-product-grid">
+                      <div class="studio-gallery"><img class="studio-main-image" id="studio-main-image" src="assets/mova/image-c5a53bcbdfa222.webp" alt="MOVA LR10 Prime 商品正面" width="760" height="760"><div class="studio-thumbnails" id="studio-thumbnails" role="group" aria-label="前台商品圖集"></div></div>
+                      <div class="studio-product-info">
+                        <div class="studio-product-eyebrow mono">PRODUCT EXPERIENCE / DEMO</div><h4>MOVA<br>LR10 Prime</h4><p class="studio-product-subtitle">超淨智慧大容量貓砂機</p>
+                        <span class="studio-price-label">展示售價</span><strong class="studio-price" id="studio-price">NT$12,999</strong>
+                        <details class="studio-product-description"><summary>商品說明 · 展開查看</summary><p>商品圖集、規格、促銷與會員資訊，依照同一個閱讀順序安排。展開與收合讓長篇內容保有閱讀彈性。</p></details>
+                        <div class="studio-product-variant-label"><span>示範規格</span><span id="studio-variant-label">選項 A</span></div>
+                        <div class="studio-variant-buttons" role="group" aria-label="商品頁示範規格">
+                          <button class="studio-variant" type="button" data-studio-variant="a" aria-pressed="true">選項 A</button>
+                          <button class="studio-variant" type="button" data-studio-variant="b" aria-pressed="false">選項 B</button>
+                          <button class="studio-variant sold" type="button" data-studio-variant="sold" aria-pressed="false">售罄示例</button>
+                        </div>
+                        <p class="studio-stock" id="studio-stock" role="status">可選購</p>
+                        <div class="studio-promotions" id="studio-promotions"><div class="studio-promotion"><b>買就送</b><span>贈品資訊卡片</span></div><div class="studio-promotion"><b>加價購</b><span>加購資訊卡片</span></div></div>
+                        <div class="studio-loyalty" id="studio-loyalty">✳ 會員積分資訊</div>
+                        <div class="studio-quantity"><span>數量</span><div class="studio-stepper"><button type="button" id="studio-qty-minus" aria-label="減少展示商品數量" disabled>−</button><output id="studio-quantity" aria-label="展示商品數量">1</output><button type="button" id="studio-qty-plus" aria-label="增加展示商品數量">＋</button></div></div>
+                        <button class="studio-add-cart" id="studio-add-cart" type="button">加入示範購物車</button>
+                        <p class="studio-cart-message" id="studio-cart-message" role="status">選擇規格與數量，體驗購物流程。</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="studio-search-preview" id="studio-search-preview" hidden>
+                    <div class="label">SEARCH APPEARANCE / 搜尋外觀示意</div>
+                    <div class="serp-card" aria-live="polite" aria-atomic="true"><div class="serp-identity"><div class="serp-icon" aria-hidden="true">M</div><p>MOVA 台灣官網<br><span>tw.mova.tech › products › lr10-prime</span></p></div><h4 class="serp-title" id="studio-search-title">MOVA LR10 Prime 超淨智慧大容量貓砂機(喵星艙) – MOVA TW</h4><p class="serp-desc" id="studio-search-description">MOVA打造專為貓咪設計的智慧貓砂機，具備多重安全防夾感應、自動雙艙除臭淨化，搭配APP遠端監測健康，11L大容量集便盒最長可15天免鏟屎，為喵星人打造舒適、無味的乾爽空間。</p></div>
+                    <p class="studio-tip">後台的標題與描述，會在套用後反映到這個預覽。</p>
+                  </div>
+                </div>
+                <p class="studio-front-tip" id="studio-front-tip">試著切換縮圖、選擇規格、展開說明與調整數量，也可以放大前台預覽。</p>
+              </div>
+            </div>
+          </div>
+          <div class="demo-panel gallery-demo" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery" tabindex="0" hidden>
+            <div class="gallery-stage">
+              <div class="gallery-main-wrap">
+                <img class="gallery-main" id="gallery-main" src="assets/mova/image-c5a53bcbdfa222.webp" alt="MOVA LR10 Prime 商品正面" width="760" height="760">
+                <span class="gallery-counter mono" id="gallery-counter" role="status">01 / 05</span>
+              </div>
+              <div class="gallery-thumbnails" role="group" aria-label="選擇商品圖片">
+                <button class="thumbnail" type="button" data-image="0" aria-pressed="true" aria-label="顯示第 1 張：商品正面"><img src="assets/mova/image-c5a53bcbdfa222.webp" alt="" width="760" height="760" loading="lazy"></button>
+                <button class="thumbnail" type="button" data-image="1" aria-pressed="false" aria-label="顯示第 2 張：居家使用情境"><img src="assets/mova/image-6f505ec7a69c22.webp" alt="" width="760" height="760" loading="lazy"></button>
+                <button class="thumbnail" type="button" data-image="2" aria-pressed="false" aria-label="顯示第 3 張：手機操作情境"><img src="assets/mova/image-099f4643132b32.webp" alt="" width="760" height="760" loading="lazy"></button>
+                <button class="thumbnail" type="button" data-image="3" aria-pressed="false" aria-label="顯示第 4 張：商品清潔情境"><img src="assets/mova/image-5700cfb00fd911.webp" alt="" width="760" height="760" loading="lazy"></button>
+                <button class="thumbnail" type="button" data-image="4" aria-pressed="false" aria-label="顯示第 5 張：商品細節圖"><img src="assets/mova/image-30319a91cb0649.webp" alt="" width="760" height="760" loading="lazy"></button>
+              </div>
+            </div>
+            <div class="demo-explanation">
+              <div class="demo-step mono">01 / PRODUCT GALLERY</div>
+              <h3>從第一眼，<br>到每一個細節。</h3>
+              <p>把商品主圖、情境圖與操作畫面放進同一個圖集。縮圖提供清楚入口，主圖則保留足夠的觀看空間。</p>
+              <div class="demo-instruction"><span class="small-arrow" aria-hidden="true">↖</span> 點選縮圖，看看主圖如何切換。</div>
+            </div>
+          </div>
+          <div class="demo-panel variant-demo" id="panel-variant" role="tabpanel" aria-labelledby="tab-variant" tabindex="0" hidden>
+            <div class="variant-stage">
+              <div class="variant-widget">
+                <div class="widget-eyebrow mono">VARIANT SELECTION / DEMO DATA</div>
+                <h4>每個選擇，都有回應。</h4>
+                <p class="selected-label">目前規格：<strong id="selected-variant">選項 A</strong></p>
+                <div class="variant-buttons" role="group" aria-label="示範規格選項">
+                  <button class="variant-option" type="button" data-variant="a" aria-pressed="true">選項 A</button>
+                  <button class="variant-option" type="button" data-variant="b" aria-pressed="false">選項 B</button>
+                  <button class="variant-option unavailable" type="button" data-variant="sold" aria-pressed="false">售罄示例</button>
+                </div>
+                <label class="native-select-wrap" for="native-variant">同步選單 · 也可以從這裡切換<select id="native-variant"><option value="a">選項 A</option><option value="b">選項 B</option><option value="sold">售罄示例</option></select></label>
+                <div class="variant-state" role="status"><span>選取狀態</span><strong class="state-available" id="variant-state">可選購 · 已同步</strong></div>
+              </div>
+            </div>
+            <div class="demo-explanation">
+              <div class="demo-step mono">02 / VARIANT &amp; STATE</div>
+              <h3>按鈕看起來簡單，<br>背後的狀態要一致。</h3>
+              <p>客製介面與原生選單維持相同的選取狀態。切換選項，也讓文字、按鈕樣式與售罄提示一起更新。</p>
+              <div class="demo-instruction"><span class="small-arrow" aria-hidden="true">↖</span> 切換按鈕或選單，觀察雙向同步。</div>
+            </div>
+          </div>
+          <div class="demo-panel integration-demo" id="panel-integration" role="tabpanel" aria-labelledby="tab-integration" tabindex="0" hidden>
+            <div class="integration-stage">
+              <div class="view-switch" role="group" aria-label="切換模組展示寬度"><button type="button" data-view="desktop" aria-pressed="true">桌機版</button><button type="button" data-view="mobile" aria-pressed="false">手機版</button></div>
+              <div class="integration-widget" id="integration-widget">
+                <div class="app-output" id="app-output" aria-busy="false"></div>
+                <div class="purchase-placeholder">購買操作位置 · 展示用</div>
+              </div>
+              <button class="reload-app" id="reload-app" type="button">↻ 重新載入 App 區塊</button>
+              <div class="integration-announcement" id="integration-announcement" role="status">贈品與積分，已完成排序。</div>
+            </div>
+            <div class="demo-explanation">
+              <div class="demo-step mono">03 / APP CONTENT FLOW</div>
+              <h3>不同的模組，<br>同一套閱讀順序。</h3>
+              <p>把贈品、加價購與會員積分安排在購買操作之前。切換展示寬度，查看促銷卡片如何由雙欄變成單欄。</p>
+              <div class="demo-instruction"><span class="small-arrow" aria-hidden="true">↖</span> 試試手機版，或模擬 App 重新載入。</div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-bottom"><p>本區依專案邏輯重製後台流程與前台操作。規格、售價與促銷為示範資料；設定與購物車僅作用於本頁。</p><span class="mono">DESIGNED TO BE EXPERIENCED.</span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <div class="approach-grid">
+        <div class="approach-copy"><div class="section-kicker label"> DESIGN APPROACH</div><h2 id="about-title">讓畫面好看，<br>也讓操作有道理。</h2><p>重視視覺，也重視設計如何真正運作。這份作品集把改版拆開來看：資訊如何被找到、每個區塊為什麼放在這裡、每次點擊該得到什麼回應，以及不同裝置上的閱讀節奏。</p></div>
+        <div class="principles">
+          <div class="principle"><span class="mono">01</span><div><h3>先釐清資訊，再安排畫面。</h3><p>依照商品理解、規格選擇與購買決策的順序，調整內容層級和視覺重點。</p></div></div>
+          <div class="principle"><span class="mono">02</span><div><h3>讓客製介面接得上原有邏輯。</h3><p>從規格狀態到 App 動態內容，把視覺調整與資料、事件及載入時機一起考慮。</p></div></div>
+          <div class="principle"><span class="mono">03</span><div><h3>用清楚的範圍，持續迭代。</h3><p>以商品頁為修改範圍，保留既有功能，逐步整理樣式與腳本，讓調整有脈絡可循。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="wrap archive-note" aria-label="作品來源與版本註記">
+      <div class="label">A LIVING ARCHIVE<br><span class="accent">作品會留下，細節也是。</span></div>
+      <div><p>本作品集聚焦 MOVA TW 的 Shopify 介面改版與 SEO 內容整理，呈現從資訊安排到前端客製的設計過程。互動展示為專案流程重製；商城存檔保存於 2026 年 10 月 30 日，可繼續瀏覽當時的頁面與商品內容。</p><div class="note-links"><a href="https://jihsuan.github.io/portfolio/mova-store/index.html" data-archive-route="index.html">MOVA 商城存檔 </a><a href="https://jihsuan.github.io/portfolio/mova-store/products/lr10-prime.html" data-archive-route="products/lr10-prime.html">商品頁保存版 </a></div></div>
+    </aside>
+  </main>
+  <footer class="pf-footer"><div class="pf-wrap">
+      <div class="pf-footer-top"><div><p class="pf-footer-title">吳季璿 Jihsuan Wu</p><p class="pf-footer-sub">品牌視覺、網站體驗與攝影企劃。</p></div><a class="pf-text-link" href="#top">回到頁首</a></div>
+      <div class="pf-footer-meta"><nav class="pf-footer-nav" aria-label="頁尾導覽"><a href="index.html">學經歷與專長</a><a href="photography.html">攝影作品</a><a href="graphic-design.html">平面作品</a><a href="mova.html">MOVA 網頁作品</a></nav><span>© 2026 Jihsuan Wu</span></div>
+    </div></footer>
+
+  <script>
+    /* JIHSUAN WU PORTFOLIO / 無外部程式庫；所有互動只作用於作品集本身。 */
+    (function () {
+      'use strict';
+      const filters = Array.from(document.querySelectorAll('.filter'));
+      const projects = Array.from(document.querySelectorAll('.project'));
+      const projectGrid = document.getElementById('projects');
+      const count = document.getElementById('filter-count');
+      filters.forEach(function (button) {
+        button.addEventListener('click', function () {
+          const category = button.dataset.filter;
+          filters.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+          let visible = 0;
+          projects.forEach(function (project) {
+            const show = category === 'all' || project.dataset.category === category;
+            project.hidden = !show;
+            if (show) visible += 1;
+          });
+          projectGrid.classList.toggle('filtered', category !== 'all');
+          projects[0].classList.toggle('is-filtered', category !== 'all');
+          count.textContent = 'SHOWING ' + String(visible).padStart(2, '0') + (visible === 1 ? ' ITERATION' : ' ITERATIONS');
+        });
+      });
+
+      const tabs = Array.from(document.querySelectorAll('.demo-tab'));
+      const panels = Array.from(document.querySelectorAll('.demo-panel'));
+      function activateTab(tab, focus) {
+        tabs.forEach(function (other) {
+          const selected = tab === other;
+          other.setAttribute('aria-selected', String(selected));
+          other.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(function (panel) { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () { activateTab(tab, false); });
+        tab.addEventListener('keydown', function (event) {
+          let next;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          if (next !== undefined) { event.preventDefault(); activateTab(tabs[next], true); }
+        });
+      });
+
+      const thumbnails = Array.from(document.querySelectorAll('.thumbnail'));
+      const galleryMain = document.getElementById('gallery-main');
+      const galleryCounter = document.getElementById('gallery-counter');
+      const galleryAlts = ['MOVA LR10 Prime 商品正面', 'MOVA LR10 Prime 居家使用情境', 'MOVA LR10 Prime 手機操作情境', 'MOVA LR10 Prime 清潔情境', 'MOVA LR10 Prime 商品細節圖'];
+      thumbnails.forEach(function (button, index) {
+        button.addEventListener('click', function () {
+          galleryMain.src = button.querySelector('img').src;
+          galleryMain.alt = galleryAlts[index];
+          thumbnails.forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+          galleryCounter.textContent = String(index + 1).padStart(2, '0') + ' / 05';
+        });
+      });
+
+      const variantSelect = document.getElementById('native-variant');
+      const variantButtons = Array.from(document.querySelectorAll('.variant-option'));
+      const variantLabel = document.getElementById('selected-variant');
+      const variantState = document.getElementById('variant-state');
+      const variantNames = {a: '選項 A', b: '選項 B', sold: '售罄示例'};
+      function syncVariant(value) {
+        if (!Object.prototype.hasOwnProperty.call(variantNames, value)) return;
+        variantSelect.value = value;
+        variantLabel.textContent = variantNames[value];
+        variantButtons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.variant === value)); });
+        const sold = value === 'sold';
+        variantState.textContent = sold ? '暫時售罄 · 已同步' : '可選購 · 已同步';
+        variantState.className = sold ? 'state-unavailable' : 'state-available';
+      }
+      variantButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          variantSelect.value = button.dataset.variant;
+          variantSelect.dispatchEvent(new Event('input', {bubbles: true}));
+          variantSelect.dispatchEvent(new Event('change', {bubbles: true}));
+        });
+      });
+      variantSelect.addEventListener('change', function () { syncVariant(variantSelect.value); });
+
+      const seoPages = {"home": {"title": "MOVA 智慧家電｜掃地機器人、洗地機、寵物家電與個人護理\r – MOVA TW", "description": "MOVA 提供掃拖機器人、洗地機、除蟎機、寵物照護與個人護理等智慧家電，結合 AI 智慧科技、高效清潔與美學設計，打造更輕鬆便利的智慧生活。", "url": "https://tw.mova.tech/", "observed": "2026-10-28"}, "product": {"title": "MOVA LR10 Prime 超淨智慧大容量貓砂機(喵星艙) – MOVA TW", "description": "MOVA打造專為貓咪設計的智慧貓砂機，具備多重安全防夾感應、自動雙艙除臭淨化，搭配APP遠端監測健康，11L大容量集便盒最長可15天免鏟屎，為喵星人打造舒適、無味的乾爽空間。", "url": "https://tw.mova.tech/products/lr10-prime", "observed": "2026-10-28"}};
+      const seoButtons = Array.from(document.querySelectorAll('[data-seo-page]'));
+      seoButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          const page = seoPages[button.dataset.seoPage];
+          if (!page) return;
+          document.getElementById('seo-page-title').textContent = page.title;
+          document.getElementById('seo-page-description').textContent = page.description || '此頁未提供 meta description。';
+          document.getElementById('seo-url').textContent = page.url.replace('https://', '');
+          seoButtons.forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+        });
+      });
+
+      const widget = document.getElementById('integration-widget');
+      document.querySelectorAll('[data-view]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          widget.classList.toggle('mobile-view', button.dataset.view === 'mobile');
+          document.querySelectorAll('[data-view]').forEach(function (other) { other.setAttribute('aria-pressed', String(other === button)); });
+        });
+      });
+      const appOutput = document.getElementById('app-output');
+      const appStatus = document.getElementById('integration-announcement');
+      const reloadButton = document.getElementById('reload-app');
+      function arrangeApp() {
+        const gift = appOutput.querySelector('.demo-gift-row');
+        const points = appOutput.querySelector('.demo-points');
+        if (gift && points && gift.nextElementSibling !== points) gift.after(points);
+      }
+      const appObserver = new MutationObserver(arrangeApp);
+      appObserver.observe(appOutput, {childList: true});
+      function populateApp() {
+        const points = document.createElement('div');
+        points.className = 'demo-points';
+        points.innerHTML = '<span class="accent">✳</span> 會員積分資訊 · 已整合至促銷區後方';
+        const gift = document.createElement('div');
+        gift.className = 'demo-gift-row';
+        gift.innerHTML = '<div class="demo-gift-card"><b>買就送</b><p>贈品資訊卡片</p></div><div class="demo-gift-card"><b>加價購</b><p>加購資訊卡片</p></div>';
+        appOutput.replaceChildren(points, gift);
+        arrangeApp();
+        appOutput.setAttribute('aria-busy', 'false');
+        appStatus.textContent = '贈品與積分，已完成排序。';
+      }
+      populateApp();
+      reloadButton.addEventListener('click', function () {
+        reloadButton.disabled = true;
+        appOutput.setAttribute('aria-busy', 'true');
+        const placeholder = document.createElement('div');
+        placeholder.className = 'app-skeleton';
+        placeholder.setAttribute('aria-hidden', 'true');
+        appOutput.replaceChildren(placeholder);
+        appStatus.textContent = '正在模擬第三方內容載入…';
+        window.setTimeout(function () { populateApp(); reloadButton.disabled = false; }, 650);
+      });
+
+      /* 後台到前台操作 Demo：僅使用本頁狀態，不連接商店或訂單 API。 */
+      const studioPanel = document.getElementById('panel-studio');
+      const studioDevice = document.getElementById('studio-device');
+      const studioMediaList = document.getElementById('studio-media-list');
+      const studioThumbList = document.getElementById('studio-thumbnails');
+      const studioMainImage = document.getElementById('studio-main-image');
+      const studioSaveStatus = document.getElementById('studio-save-status');
+      const studioFocusButton = document.getElementById('studio-focus');
+      const studioTitleInput = document.getElementById('studio-seo-title');
+      const studioDescriptionInput = document.getElementById('studio-seo-description');
+      const studioPromotionsInput = document.getElementById('studio-show-promotions');
+      const studioPointsInput = document.getElementById('studio-show-points');
+      const studioSettings = Array.from(document.querySelectorAll('.studio-setting-tab'));
+      const studioImages = thumbnails.map(function (button, index) {
+        return {id: index, src: button.querySelector('img').src, alt: galleryAlts[index]};
+      });
+      const studioInitialOrder = studioImages.map(function (item) { return item.id; });
+      const studioDefaults = {title: seoPages.product.title, description: seoPages.product.description};
+      let studioDraftOrder = studioInitialOrder.slice();
+      let studioAppliedOrder = studioInitialOrder.slice();
+      let studioSelectedImage = 0;
+      let studioActiveImage = 0;
+      let studioSetting = 'gallery';
+      let studioVariant = 'a';
+      let studioQuantity = 1;
+      let studioCartCount = 0;
+      const studioVariants = {a: {name: '選項 A', price: 12999, available: true}, b: {name: '選項 B', price: 13999, available: true}, sold: {name: '售罄示例', price: 12999, available: false}};
+      function studioMarkChanged() { studioSaveStatus.textContent = '設定已變更 · 可套用到前台'; }
+      function studioUpdateCounts() {
+        document.getElementById('studio-title-count').textContent = studioTitleInput.value.length + ' 字元';
+        document.getElementById('studio-description-count').textContent = studioDescriptionInput.value.length + ' 字元';
+      }
+      function studioRenderAdminGallery(focusSelected) {
+        studioMediaList.replaceChildren();
+        studioDraftOrder.forEach(function (id, index) {
+          const item = studioImages[id];
+          const button = document.createElement('button');
+          button.className = 'studio-media-button';
+          button.type = 'button';
+          button.dataset.mediaId = String(id);
+          button.setAttribute('aria-pressed', String(id === studioSelectedImage));
+          button.setAttribute('aria-label', '選取第 ' + (index + 1) + ' 張：' + item.alt);
+          const img = document.createElement('img');
+          img.src = item.src; img.alt = ''; img.width = 80; img.height = 80;
+          button.append(img);
+          if (index === 0) { const badge = document.createElement('small'); badge.textContent = '主圖'; button.append(badge); }
+          button.addEventListener('click', function () { studioSelectedImage = id; studioRenderAdminGallery(true); });
+          studioMediaList.append(button);
+        });
+        const selectedIndex = studioDraftOrder.indexOf(studioSelectedImage);
+        document.getElementById('studio-selection').textContent = '已選第 ' + (selectedIndex + 1) + ' 張圖片' + (selectedIndex === 0 ? ' · 目前主圖' : '');
+        document.getElementById('studio-set-main').disabled = selectedIndex === 0;
+        document.getElementById('studio-move-prev').disabled = selectedIndex === 0;
+        document.getElementById('studio-move-next').disabled = selectedIndex === studioDraftOrder.length - 1;
+        if (focusSelected) studioMediaList.querySelector('[aria-pressed="true"]').focus();
+      }
+      function studioMoveSelected(toIndex) {
+        const oldIndex = studioDraftOrder.indexOf(studioSelectedImage);
+        const nextIndex = Math.max(0, Math.min(studioDraftOrder.length - 1, toIndex));
+        if (oldIndex === nextIndex) return;
+        studioDraftOrder.splice(oldIndex, 1);
+        studioDraftOrder.splice(nextIndex, 0, studioSelectedImage);
+        studioRenderAdminGallery(false);
+        studioMarkChanged();
+      }
+      document.getElementById('studio-set-main').addEventListener('click', function () { studioMoveSelected(0); });
+      document.getElementById('studio-move-prev').addEventListener('click', function () { studioMoveSelected(studioDraftOrder.indexOf(studioSelectedImage) - 1); });
+      document.getElementById('studio-move-next').addEventListener('click', function () { studioMoveSelected(studioDraftOrder.indexOf(studioSelectedImage) + 1); });
+      function studioRenderFrontGallery(focusSelected) {
+        const main = studioImages[studioActiveImage];
+        studioMainImage.src = main.src;
+        studioMainImage.alt = main.alt;
+        studioThumbList.replaceChildren();
+        studioAppliedOrder.forEach(function (id, index) {
+          const item = studioImages[id];
+          const button = document.createElement('button');
+          button.className = 'studio-thumbnail';
+          button.type = 'button';
+          button.dataset.frontImage = String(id);
+          button.setAttribute('aria-pressed', String(id === studioActiveImage));
+          button.setAttribute('aria-label', '前台第 ' + (index + 1) + ' 張：' + item.alt);
+          const img = document.createElement('img');
+          img.src = item.src; img.alt = ''; img.width = 50; img.height = 50;
+          button.append(img);
+          button.addEventListener('click', function () { studioActiveImage = id; studioRenderFrontGallery(true); });
+          studioThumbList.append(button);
+        });
+        if (focusSelected) studioThumbList.querySelector('[aria-pressed="true"]').focus();
+      }
+      function studioChooseSetting(setting, focusSelected) {
+        studioSetting = setting;
+        studioSettings.forEach(function (button) {
+          const active = button.dataset.studioSetting === setting;
+          button.setAttribute('aria-selected', String(active));
+          button.tabIndex = active ? 0 : -1;
+          document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+          if (active && focusSelected) button.focus();
+        });
+        const search = setting === 'seo';
+        document.getElementById('studio-product-preview').hidden = search;
+        document.getElementById('studio-search-preview').hidden = !search;
+        document.getElementById('studio-preview-label').textContent = search ? '前台預覽 · 搜尋外觀示意' : '前台商品頁 · 可直接操作';
+        document.getElementById('studio-front-tip').textContent = search ? '修改後台文字並套用，預覽標題與描述如何呈現。' : '試著切換縮圖、選擇規格、展開說明與調整數量，也可以放大前台預覽。';
+      }
+      studioSettings.forEach(function (button, index) {
+        button.addEventListener('click', function () { studioChooseSetting(button.dataset.studioSetting, false); });
+        button.addEventListener('keydown', function (event) {
+          let next;
+          if (event.key === 'ArrowRight') next = (index + 1) % studioSettings.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + studioSettings.length) % studioSettings.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = studioSettings.length - 1;
+          if (next !== undefined) { event.preventDefault(); studioChooseSetting(studioSettings[next].dataset.studioSetting, true); }
+        });
+      });
+      function studioApply() {
+        const title = studioTitleInput.value.trim();
+        const description = studioDescriptionInput.value.trim();
+        if (!title || !description) {
+          studioChooseSetting('seo', false);
+          studioSaveStatus.textContent = '輸入標題與描述後，即可套用';
+          (title ? studioDescriptionInput : studioTitleInput).focus();
+          return;
+        }
+        studioAppliedOrder = studioDraftOrder.slice();
+        studioActiveImage = studioAppliedOrder[0];
+        studioRenderFrontGallery(false);
+        document.getElementById('studio-promotions').hidden = !studioPromotionsInput.checked;
+        document.getElementById('studio-loyalty').hidden = !studioPointsInput.checked;
+        document.getElementById('studio-search-title').textContent = title;
+        document.getElementById('studio-search-description').textContent = description;
+        studioSaveStatus.textContent = studioSetting === 'seo' ? '已套用 · 摘要預覽已更新' : '已套用 · 前台商品頁已更新';
+      }
+      document.getElementById('studio-apply').addEventListener('click', studioApply);
+      [studioPromotionsInput, studioPointsInput].forEach(function (input) { input.addEventListener('change', studioMarkChanged); });
+      [studioTitleInput, studioDescriptionInput].forEach(function (input) {
+        input.addEventListener('input', function () { studioUpdateCounts(); studioMarkChanged(); });
+      });
+      function studioRenderQuantity() {
+        document.getElementById('studio-quantity').textContent = String(studioQuantity);
+        document.getElementById('studio-qty-minus').disabled = studioQuantity <= 1;
+        document.getElementById('studio-qty-plus').disabled = studioQuantity >= 10;
+      }
+      function studioSelectVariant(value) {
+        const variant = studioVariants[value];
+        if (!variant) return;
+        studioVariant = value;
+        document.querySelectorAll('[data-studio-variant]').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.studioVariant === value)); });
+        document.getElementById('studio-variant-label').textContent = variant.name;
+        document.getElementById('studio-price').textContent = 'NT$' + variant.price.toLocaleString('en-US');
+        document.getElementById('studio-stock').textContent = variant.available ? '可選購' : '暫時售罄';
+        document.getElementById('studio-stock').classList.toggle('is-sold', !variant.available);
+        const cartButton = document.getElementById('studio-add-cart');
+        cartButton.disabled = !variant.available;
+        cartButton.textContent = variant.available ? '加入示範購物車' : '此規格暫時售罄';
+        document.getElementById('studio-cart-message').textContent = variant.available ? '選擇規格與數量，體驗購物流程。' : '選取其他可購買規格，繼續操作。';
+      }
+      document.querySelectorAll('[data-studio-variant]').forEach(function (button) { button.addEventListener('click', function () { studioSelectVariant(button.dataset.studioVariant); }); });
+      document.getElementById('studio-qty-minus').addEventListener('click', function () { studioQuantity = Math.max(1, studioQuantity - 1); studioRenderQuantity(); });
+      document.getElementById('studio-qty-plus').addEventListener('click', function () { studioQuantity = Math.min(10, studioQuantity + 1); studioRenderQuantity(); });
+      document.getElementById('studio-add-cart').addEventListener('click', function () {
+        const variant = studioVariants[studioVariant];
+        if (!variant.available) return;
+        studioCartCount += studioQuantity;
+        document.getElementById('studio-cart-count').textContent = String(studioCartCount);
+        document.getElementById('studio-cart-message').textContent = '已加入展示購物車：' + variant.name + ' × ' + studioQuantity;
+      });
+      function studioSetView(view) {
+        studioDevice.classList.toggle('is-mobile', view === 'mobile');
+        document.querySelectorAll('[data-studio-view]').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.studioView === view)); });
+      }
+      document.querySelectorAll('[data-studio-view]').forEach(function (button) { button.addEventListener('click', function () { studioSetView(button.dataset.studioView); }); });
+      function studioSetFocus(focused) {
+        studioPanel.classList.toggle('front-focus', focused);
+        studioFocusButton.setAttribute('aria-pressed', String(focused));
+        studioFocusButton.textContent = focused ? ' 返回後台設定' : '放大前台預覽 ';
+      }
+      studioFocusButton.addEventListener('click', function () { studioSetFocus(!studioPanel.classList.contains('front-focus')); });
+      document.getElementById('studio-reset').addEventListener('click', function () {
+        studioDraftOrder = studioInitialOrder.slice();
+        studioAppliedOrder = studioInitialOrder.slice();
+        studioSelectedImage = 0;
+        studioActiveImage = 0;
+        studioQuantity = 1;
+        studioCartCount = 0;
+        studioPromotionsInput.checked = true;
+        studioPointsInput.checked = true;
+        studioTitleInput.value = studioDefaults.title;
+        studioDescriptionInput.value = studioDefaults.description;
+        studioSetFocus(false);
+        studioSetView('desktop');
+        studioChooseSetting('gallery', false);
+        studioRenderAdminGallery(false);
+        studioRenderQuantity();
+        studioSelectVariant('a');
+        document.getElementById('studio-cart-count').textContent = '0';
+        document.querySelector('.studio-product-description').open = false;
+        studioUpdateCounts();
+        studioApply();
+        studioSaveStatus.textContent = '已還原示範設定';
+      });
+      document.querySelectorAll('[data-open-studio]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          activateTab(document.getElementById('tab-studio'), false);
+          const destination = link.dataset.openStudio;
+          studioChooseSetting(destination === 'seo' ? 'seo' : 'gallery', false);
+          studioSetFocus(destination === 'product');
+        });
+      });
+      studioRenderAdminGallery(false);
+      studioRenderFrontGallery(false);
+      studioUpdateCounts();
+
+      // A downloaded standalone portfolio opens the hosted archive; the complete
+      // offline package uses index.html and its neighbouring mova-store folder.
+      if (location.protocol === 'file:' && /Jihsuan Wu_Shopify_Portfolio\.html$/i.test(location.pathname)) {
+        document.querySelectorAll('[data-archive-route]').forEach(function (link) {
+          link.href = 'https://jihsuan.github.io/portfolio/mova-store/' + link.dataset.archiveRoute;
+        });
+      }
+
+    }());
+  </script>
+</body>
+</html>
