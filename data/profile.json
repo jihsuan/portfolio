@@ -62,5 +62,17 @@
       "製作與企劃",
       "設計印刷基本認知、電腦排版設計、電腦繪圖軟體操作、繪圖工具與軟體操作、視覺陳列、攝影企劃專題設計"
     ]
-  ]
+  ],
+  "professional_position": "品牌視覺設計｜電商網站設計｜攝影企劃與統籌",
+  "email": "chimo.wu@gmail.com",
+  "work_location": {
+    "primary": "台北市",
+    "secondary": "新北市",
+    "display": "台北市為主，新北市為輔"
+  },
+  "design_experience": {
+    "from": "2014",
+    "to": "至今",
+    "display": "2014 年至今"
+  }
 }
