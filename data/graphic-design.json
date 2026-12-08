@@ -1,0 +1,307 @@
+{
+  "groups": [
+    {
+      "brand": "SodaStream",
+      "images": 14
+    },
+    {
+      "brand": "BRAUN",
+      "images": 7
+    },
+    {
+      "brand": "MOVA",
+      "images": 2,
+      "video": "assets/graphic-design/mova-pet-appliances.mp4"
+    },
+    {
+      "brand": "Honeywell",
+      "images": 3
+    },
+    {
+      "brand": "Sunbeam",
+      "images": 1
+    }
+  ],
+  "artworks": [
+    {
+      "slug": "sodastream-daily-hero",
+      "caption": "SodaStream 日常促購：藍橘配色與檸檬飲品情境",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-daily-hero.webp",
+      "thumbnail": "assets/graphic-design/sodastream-daily-hero-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-gifting-hero",
+      "caption": "SodaStream 節慶贈禮：年輕朋友交換禮物情境",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-gifting-hero.webp",
+      "thumbnail": "assets/graphic-design/sodastream-gifting-hero-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-acid-lime",
+      "caption": "SodaStream 好價冒泡：螢光綠與橘色促購視覺",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-acid-lime.webp",
+      "thumbnail": "assets/graphic-design/sodastream-acid-lime-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-brand-blue",
+      "caption": "SodaStream 氣泡好物：品牌藍與珊瑚粉配色",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-brand-blue.webp",
+      "thumbnail": "assets/graphic-design/sodastream-brand-blue-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-yellow",
+      "caption": "SodaStream 氣泡好物：鮮黃與珊瑚粉配色",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-yellow.webp",
+      "thumbnail": "assets/graphic-design/sodastream-yellow-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-blue-bubble",
+      "caption": "SodaStream 快樂起泡：深藍氣泡促購視覺",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-blue-bubble.webp",
+      "thumbnail": "assets/graphic-design/sodastream-blue-bubble-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-citrus",
+      "caption": "SodaStream 好喝日常：柑橘與飲品情境",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-citrus.webp",
+      "thumbnail": "assets/graphic-design/sodastream-citrus-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-lime-stage",
+      "caption": "SodaStream 清爽日常：萊姆綠商品舞台",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-lime-stage.webp",
+      "thumbnail": "assets/graphic-design/sodastream-lime-stage-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-coral-flash",
+      "caption": "SodaStream 好價上場：藍橘色塊與商品陳列",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-coral-flash.webp",
+      "thumbnail": "assets/graphic-design/sodastream-coral-flash-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-bubble-party",
+      "caption": "SodaStream 交換一點氣泡快樂：藍綠聖誕視覺",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-bubble-party.webp",
+      "thumbnail": "assets/graphic-design/sodastream-bubble-party-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-coral-christmas",
+      "caption": "SodaStream 禮物打開快樂冒泡：珊瑚紅節慶視覺",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-coral-christmas.webp",
+      "thumbnail": "assets/graphic-design/sodastream-coral-christmas-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-violet-gift",
+      "caption": "SodaStream 把快樂帶著走：紫色與粉紅緞帶視覺",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-violet-gift.webp",
+      "thumbnail": "assets/graphic-design/sodastream-violet-gift-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-orange-christmas",
+      "caption": "SodaStream 把快樂交換給你：橘藍聖誕視覺",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-orange-christmas.webp",
+      "thumbnail": "assets/graphic-design/sodastream-orange-christmas-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "sodastream-citrus-tree",
+      "caption": "SodaStream 新鮮快樂：柑橘聖誕樹與商品情境",
+      "brand": "SodaStream",
+      "full": "assets/graphic-design/sodastream-citrus-tree.webp",
+      "thumbnail": "assets/graphic-design/sodastream-citrus-tree-720.webp",
+      "width": 1254,
+      "height": 1254,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "braun-winter-drinks",
+      "caption": "BRAUN JB9 冬季暖飲提案",
+      "brand": "BRAUN",
+      "full": "assets/graphic-design/braun-winter-drinks.webp",
+      "thumbnail": "assets/graphic-design/braun-winter-drinks-720.webp",
+      "width": 1080,
+      "height": 1080,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "braun-autumn-kitchen",
+      "caption": "BRAUN JB9 秋冬料理與營養情境",
+      "brand": "BRAUN",
+      "full": "assets/graphic-design/braun-autumn-kitchen.webp",
+      "thumbnail": "assets/graphic-design/braun-autumn-kitchen-720.webp",
+      "width": 1080,
+      "height": 1080,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "braun-double-eleven",
+      "caption": "BRAUN 雙11商品促購視覺",
+      "brand": "BRAUN",
+      "full": "assets/graphic-design/braun-double-eleven.webp",
+      "thumbnail": "assets/graphic-design/braun-double-eleven-720.webp",
+      "width": 1080,
+      "height": 1080,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "braun-bpa-free",
+      "caption": "BRAUN 手持攪拌棒：BPA free 食品等級材質",
+      "brand": "BRAUN",
+      "full": "assets/graphic-design/braun-bpa-free.webp",
+      "thumbnail": "assets/graphic-design/braun-bpa-free-720.webp",
+      "width": 1200,
+      "height": 1200,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "braun-speed-control",
+      "caption": "BRAUN 手持攪拌棒：21檔單手漸進調速",
+      "brand": "BRAUN",
+      "full": "assets/graphic-design/braun-speed-control.webp",
+      "thumbnail": "assets/graphic-design/braun-speed-control-720.webp",
+      "width": 1200,
+      "height": 1200,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "braun-splash-control",
+      "caption": "BRAUN 手持攪拌棒：專利金鐘罩與防噴濺圖解",
+      "brand": "BRAUN",
+      "full": "assets/graphic-design/braun-splash-control.webp",
+      "thumbnail": "assets/graphic-design/braun-splash-control-720.webp",
+      "width": 1200,
+      "height": 1200,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "braun-kitchen-landscape",
+      "caption": "BRAUN MQ5035 料理主視覺與功能整合",
+      "brand": "BRAUN",
+      "full": "assets/graphic-design/braun-kitchen-landscape.webp",
+      "thumbnail": "assets/graphic-design/braun-kitchen-landscape-720.webp",
+      "width": 1600,
+      "height": 1075,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "mova-mite-remover",
+      "caption": "MOVA 除蟎機 A4 商品立牌",
+      "brand": "MOVA",
+      "full": "assets/graphic-design/mova-mite-remover.webp",
+      "thumbnail": "assets/graphic-design/mova-mite-remover-720.webp",
+      "width": 1600,
+      "height": 2263,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "mova-pet-advertisement",
+      "caption": "MOVA 智能寵物家電通路形象廣告",
+      "brand": "MOVA",
+      "full": "assets/graphic-design/mova-pet-advertisement.webp",
+      "thumbnail": "assets/graphic-design/mova-pet-advertisement-720.webp",
+      "width": 1086,
+      "height": 1448,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "mova-video-poster",
+      "caption": "MOVA 寵物家電短影音代表畫面",
+      "brand": "MOVA",
+      "full": "assets/graphic-design/mova-video-poster.webp",
+      "thumbnail": "assets/graphic-design/mova-video-poster-720.webp",
+      "width": 1080,
+      "height": 1080,
+      "thumbnail_width": 720
+    },
+    {
+      "slug": "honeywell-dm-01",
+      "caption": "Honeywell 燦坤通路DM：純淨好空氣",
+      "brand": "Honeywell",
+      "full": "assets/graphic-design/honeywell-dm-01.webp",
+      "thumbnail": "assets/graphic-design/honeywell-dm-01.webp",
+      "width": 595,
+      "height": 842,
+      "thumbnail_width": 595
+    },
+    {
+      "slug": "honeywell-dm-02",
+      "caption": "Honeywell 燦坤通路DM：寵物與居家氣味",
+      "brand": "Honeywell",
+      "full": "assets/graphic-design/honeywell-dm-02.webp",
+      "thumbnail": "assets/graphic-design/honeywell-dm-02.webp",
+      "width": 595,
+      "height": 842,
+      "thumbnail_width": 595
+    },
+    {
+      "slug": "honeywell-dm-03",
+      "caption": "Honeywell 全國通路DM：守護寶寶的純淨空氣",
+      "brand": "Honeywell",
+      "full": "assets/graphic-design/honeywell-dm-03.webp",
+      "thumbnail": "assets/graphic-design/honeywell-dm-03.webp",
+      "width": 595,
+      "height": 842,
+      "thumbnail_width": 595
+    },
+    {
+      "slug": "sunbeam-coffee-stickers",
+      "caption": "Sunbeam 咖啡文化與生活風格品牌貼紙",
+      "brand": "Sunbeam",
+      "full": "assets/graphic-design/sunbeam-coffee-stickers.webp",
+      "thumbnail": "assets/graphic-design/sunbeam-coffee-stickers.webp",
+      "width": 397,
+      "height": 595,
+      "thumbnail_width": 397
+    }
+  ]
+}
