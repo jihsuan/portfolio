@@ -64,3 +64,6 @@
 
 /* 擅長工具分類小標：作品集橘 */
 .pf-tools .pf-tool-row h4{color:var(--pf-orange)}
+
+/* 恆隆行工作經歷：品牌與專案備註 */
+.pf-job-brand-note{margin-top:14px}.pf-job-brand-note h5{font-size:.8rem;font-weight:600;margin:0 0 5px;color:var(--pf-muted)}.pf-job .pf-job-brand-note p{color:var(--pf-orange);font-size:.875rem;line-height:1.8;overflow-wrap:break-word}

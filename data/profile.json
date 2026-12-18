@@ -8,7 +8,14 @@
       "from": "2019.11",
       "to": "至今",
       "company": "恆隆行貿易股份有限公司",
-      "role": "品牌通路設計／資深行銷主任"
+      "role": "品牌通路設計／資深行銷主任",
+      "brand_note": {
+        "title": "經手品牌與專案",
+        "lines": [
+          "dyson、hengstyle OMO Team",
+          "生活家電：SodaStream、Sunbeam、MOVA、Oster、BRAUN 廚電"
+        ]
+      }
     },
     {
       "from": "2019.04",
