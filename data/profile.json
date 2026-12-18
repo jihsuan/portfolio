@@ -191,8 +191,13 @@
     },
     {
       "title": "網頁與電商平台",
-      "summary": "SaaS 平台維護、前臺介面優化、App 整合、SEO 基礎應用",
+      "summary": "網頁前端製作、SaaS 平台維護、前臺介面優化、App 整合、SEO 基礎應用",
       "items": [
+        {
+          "name": "網頁前端製作",
+          "level": "熟練",
+          "description": "可獨立從零撰寫 HTML、CSS 與 JavaScript，完成網頁排版、響應式介面與基礎互動功能，不依賴現成頁面編輯器。"
+        },
         {
           "name": "Shopify 平台維護",
           "level": "熟練",
