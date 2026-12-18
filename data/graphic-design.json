@@ -16,6 +16,10 @@
     {
       "brand": "Honeywell",
       "images": 3
+    },
+    {
+      "brand": "品牌識別與字標設計",
+      "images": 6
     }
   ],
   "artworks": [
@@ -288,6 +292,66 @@
       "width": 595,
       "height": 842,
       "thumbnail_width": 595
+    },
+    {
+      "slug": "ink-logo",
+      "caption": "水墨風格中文字標設計",
+      "brand": "品牌識別與字標設計",
+      "full": "assets/graphic-design/ink-logo.webp",
+      "thumbnail": "assets/graphic-design/ink-logo.webp",
+      "width": 738,
+      "height": 879,
+      "thumbnail_width": 738
+    },
+    {
+      "slug": "calligraphy-logo",
+      "caption": "書法字標與山水意象",
+      "brand": "品牌識別與字標設計",
+      "full": "assets/graphic-design/calligraphy-logo.webp",
+      "thumbnail": "assets/graphic-design/calligraphy-logo.webp",
+      "width": 738,
+      "height": 879,
+      "thumbnail_width": 738
+    },
+    {
+      "slug": "brand-logotype",
+      "caption": "中文字標與簡約品牌視覺",
+      "brand": "品牌識別與字標設計",
+      "full": "assets/graphic-design/brand-logotype.webp",
+      "thumbnail": "assets/graphic-design/brand-logotype.webp",
+      "width": 738,
+      "height": 879,
+      "thumbnail_width": 738
+    },
+    {
+      "slug": "wedding-identity-1",
+      "caption": "婚禮品牌識別與配色｜提案一",
+      "brand": "品牌識別與字標設計",
+      "full": "assets/graphic-design/wedding-identity-1.webp",
+      "thumbnail": "assets/graphic-design/wedding-identity-1.webp",
+      "width": 1600,
+      "height": 1132,
+      "thumbnail_width": 1600
+    },
+    {
+      "slug": "wedding-identity-2",
+      "caption": "婚禮品牌識別與配色｜提案二",
+      "brand": "品牌識別與字標設計",
+      "full": "assets/graphic-design/wedding-identity-2.webp",
+      "thumbnail": "assets/graphic-design/wedding-identity-2.webp",
+      "width": 1600,
+      "height": 1132,
+      "thumbnail_width": 1600
+    },
+    {
+      "slug": "business-card",
+      "caption": "名片視覺與應用示意",
+      "brand": "品牌識別與字標設計",
+      "full": "assets/graphic-design/business-card.webp",
+      "thumbnail": "assets/graphic-design/business-card.webp",
+      "width": 1600,
+      "height": 1066,
+      "thumbnail_width": 1600
     }
   ]
 }

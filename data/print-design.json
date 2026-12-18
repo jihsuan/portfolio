@@ -1,0 +1,53 @@
+{
+  "artworks": [
+    {
+      "slug": "pickleball-sign",
+      "caption": "SodaStream × 匹克球活動手舉牌設計",
+      "full": "assets/print-design/pickleball-sign.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "fireball-stickers",
+      "caption": "SodaStream 火球祭｜成品貼紙（AI 光線修整）",
+      "full": "assets/print-design/fireball-stickers.webp",
+      "width": 1087,
+      "height": 1447
+    },
+    {
+      "slug": "sunbeam-stickers",
+      "caption": "Sunbeam 澳式平衡學｜成品貼紙（AI 光線修整）",
+      "full": "assets/print-design/sunbeam-stickers.webp",
+      "width": 1087,
+      "height": 1447
+    },
+    {
+      "slug": "mova-expo-2",
+      "caption": "MOVA 寵物展現場｜展示角度二",
+      "full": "assets/print-design/mova-expo-2.webp",
+      "width": 1108,
+      "height": 1477
+    },
+    {
+      "slug": "mova-expo-1",
+      "caption": "MOVA 寵物展現場｜展示角度一",
+      "full": "assets/print-design/mova-expo-1.webp",
+      "width": 1108,
+      "height": 1477
+    },
+    {
+      "slug": "mova-dm",
+      "caption": "MOVA 寵物展｜DM 設計",
+      "full": "assets/print-design/mova-dm.webp",
+      "width": 1050,
+      "height": 1485
+    },
+    {
+      "slug": "mova-rollup",
+      "caption": "MOVA 寵物展｜易拉展設計",
+      "full": "assets/print-design/mova-rollup.webp",
+      "width": 855,
+      "height": 1900
+    }
+  ]
+}
