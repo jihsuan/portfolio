@@ -90,6 +90,78 @@
       "full": "assets/print-design/sunbeam-stickers.webp",
       "width": 1087,
       "height": 1447
+    },
+    {
+      "slug": "wedding-business-cards",
+      "caption": "好做婚事 / 名片設計",
+      "full": "assets/print-design/wedding-business-cards.webp",
+      "width": 1169,
+      "height": 550,
+      "source_page": 2
+    },
+    {
+      "slug": "wedding-invitations",
+      "caption": "客製化喜帖設計",
+      "full": "assets/print-design/wedding-invitations.webp",
+      "width": 1171,
+      "height": 555,
+      "source_page": 2
+    },
+    {
+      "slug": "wedding-style-design",
+      "caption": "整體風格設計",
+      "full": "assets/print-design/wedding-style-design.webp",
+      "width": 1174,
+      "height": 550,
+      "source_page": 2
+    },
+    {
+      "slug": "wedding-property-logo",
+      "caption": "建案 Logo設計",
+      "full": "assets/print-design/wedding-property-logo.webp",
+      "width": 1171,
+      "height": 474,
+      "source_page": 2
+    },
+    {
+      "slug": "wedding-dm",
+      "caption": "DM設計",
+      "full": "assets/print-design/wedding-dm.webp",
+      "width": 1692,
+      "height": 2289,
+      "source_page": 3
+    },
+    {
+      "slug": "wedding-packaging-dielines",
+      "caption": "包裝刀模設計",
+      "full": "assets/print-design/wedding-packaging-dielines.webp",
+      "width": 1012,
+      "height": 1181,
+      "source_page": 3
+    },
+    {
+      "slug": "wedding-catalog-1",
+      "caption": "型錄排版",
+      "full": "assets/print-design/wedding-catalog-1.webp",
+      "width": 1810,
+      "height": 1281,
+      "source_page": 4
+    },
+    {
+      "slug": "wedding-catalog-2",
+      "caption": "型錄排版",
+      "full": "assets/print-design/wedding-catalog-2.webp",
+      "width": 1775,
+      "height": 1238,
+      "source_page": 4
+    },
+    {
+      "slug": "wedding-catalog-3",
+      "caption": "型錄排版",
+      "full": "assets/print-design/wedding-catalog-3.webp",
+      "width": 1810,
+      "height": 1260,
+      "source_page": 4
     }
   ]
 }
