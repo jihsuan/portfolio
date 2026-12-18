@@ -1,37 +1,16 @@
 {
   "artworks": [
     {
-      "slug": "pickleball-sign",
-      "caption": "SodaStream × 匹克球活動手舉牌設計",
-      "full": "assets/print-design/pickleball-sign.webp",
-      "width": 1536,
-      "height": 1024
-    },
-    {
-      "slug": "fireball-stickers",
-      "caption": "SodaStream 火球祭｜成品貼紙-水晶貼（AI 光線修整）",
-      "full": "assets/print-design/fireball-stickers.webp",
-      "width": 1087,
-      "height": 1447
-    },
-    {
-      "slug": "sunbeam-stickers",
-      "caption": "Sunbeam 澳式平衡學｜成品貼紙（AI 光線修整）",
-      "full": "assets/print-design/sunbeam-stickers.webp",
-      "width": 1087,
-      "height": 1447
+      "slug": "mova-expo-1",
+      "caption": "MOVA 寵物展現場｜展示角度一",
+      "full": "assets/print-design/mova-expo-1.webp",
+      "width": 1108,
+      "height": 1477
     },
     {
       "slug": "mova-expo-2",
       "caption": "MOVA 寵物展現場｜展示角度二",
       "full": "assets/print-design/mova-expo-2.webp",
-      "width": 1108,
-      "height": 1477
-    },
-    {
-      "slug": "mova-expo-1",
-      "caption": "MOVA 寵物展現場｜展示角度一",
-      "full": "assets/print-design/mova-expo-1.webp",
       "width": 1108,
       "height": 1477
     },
@@ -48,6 +27,69 @@
       "full": "assets/print-design/mova-rollup.webp",
       "width": 855,
       "height": 1900
+    },
+    {
+      "slug": "pickleball-sign",
+      "caption": "SodaStream × 匹克球活動手舉牌設計",
+      "full": "assets/print-design/pickleball-sign.webp",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "slug": "fireball-corridor",
+      "caption": "SodaStream 火球祭｜廊道大圖輸出",
+      "full": "assets/print-design/fireball-corridor.webp",
+      "width": 1108,
+      "height": 1477
+    },
+    {
+      "slug": "fireball-booth-1",
+      "caption": "SodaStream 火球祭｜攤位視覺與陳列",
+      "full": "assets/print-design/fireball-booth-1.webp",
+      "width": 1108,
+      "height": 1477
+    },
+    {
+      "slug": "fireball-booth-2",
+      "caption": "SodaStream 火球祭｜攤位輸出細節",
+      "full": "assets/print-design/fireball-booth-2.webp",
+      "width": 1108,
+      "height": 1477
+    },
+    {
+      "slug": "fireball-stickers",
+      "caption": "SodaStream 火球祭｜成品貼紙-水晶貼（AI 光線修整）",
+      "full": "assets/print-design/fireball-stickers.webp",
+      "width": 1087,
+      "height": 1447
+    },
+    {
+      "slug": "sunbeam-coffee-booth",
+      "caption": "Sunbeam 咖啡展｜攤位大圖輸出",
+      "full": "assets/print-design/sunbeam-coffee-booth.webp",
+      "width": 1108,
+      "height": 1477
+    },
+    {
+      "slug": "sunbeam-coffee-mirror",
+      "caption": "Sunbeam 咖啡展｜鏡面貼紙輸出",
+      "full": "assets/print-design/sunbeam-coffee-mirror.webp",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "slug": "sunbeam-product-dm",
+      "caption": "Sunbeam｜產品 DM 設計",
+      "full": "assets/print-design/sunbeam-product-dm.webp",
+      "width": 1257,
+      "height": 1344
+    },
+    {
+      "slug": "sunbeam-stickers",
+      "caption": "Sunbeam 澳式平衡學｜成品貼紙（AI 光線修整）",
+      "full": "assets/print-design/sunbeam-stickers.webp",
+      "width": 1087,
+      "height": 1447
     }
   ]
 }
