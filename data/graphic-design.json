@@ -16,10 +16,6 @@
     {
       "brand": "Honeywell",
       "images": 3
-    },
-    {
-      "brand": "Sunbeam",
-      "images": 1
     }
   ],
   "artworks": [
@@ -292,16 +288,6 @@
       "width": 595,
       "height": 842,
       "thumbnail_width": 595
-    },
-    {
-      "slug": "sunbeam-coffee-stickers",
-      "caption": "Sunbeam 咖啡文化與生活風格品牌貼紙",
-      "brand": "Sunbeam",
-      "full": "assets/graphic-design/sunbeam-coffee-stickers.webp",
-      "thumbnail": "assets/graphic-design/sunbeam-coffee-stickers.webp",
-      "width": 397,
-      "height": 595,
-      "thumbnail_width": 397
     }
   ]
 }

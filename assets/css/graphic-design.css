@@ -40,7 +40,7 @@
 .gd-video-copy{padding:20px 22px;color:#f3ede4;flex:1}
 .gd-video-copy strong{font-size:1rem;font-weight:600;line-height:1.5}
 .gd-video-copy p{font-size:.8125rem;color:#c9bba6;margin:8px 0 0;line-height:1.7}
-.gd-print-grid{display:grid;grid-template-columns:3fr 1fr;gap:24px;align-items:start}
+.gd-print-grid{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
 .gd-print-grid h3{font-size:1.0625rem;font-weight:600;line-height:1.6;margin:0 0 22px}
 .gd-honeywell-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .gd-honeywell-grid .gd-image-button{aspect-ratio:397/595;background:#e9e6de}

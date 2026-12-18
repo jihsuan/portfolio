@@ -7,7 +7,8 @@
 - `index.html`：個人介紹、學經歷、工具與工作技能。
 - `mova.html`：MOVA Shopify 改版案例與既有互動展示。
 - `photography.html`：四個攝影企劃專案、流程與 40 張精選照片。
-- `graphic-design.html`：SodaStream 主打專案、五個品牌的 27 張平面作品與 MOVA 短影音，支援作品放大瀏覽。
+- `graphic-design.html`：SodaStream 主打專案、四個品牌的 26 張平面作品與 MOVA 短影音，支援作品放大瀏覽。
+- `print-design.html`：印刷與實體展示（作品整理中）。
 - `mova-store/`：原有 MOVA 商城保存版，保留原有內容。
 
 ## 更新內容
