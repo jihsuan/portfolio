@@ -74,3 +74,6 @@
 /* 核心專長六格，桌面三欄兩排 */
 .pf-skills-compact .pf-core-skill-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px}
 @media(max-width:760px){.pf-skills-compact .pf-core-skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 14px}}
+
+/* 整合行銷視覺設計與核心專長共用版面語言 */
+.pf-skills-compact .pf-compact-marketing{padding:0;border-top:0;margin-top:24px}.pf-skills-compact .pf-compact-marketing h4{font-size:1.2rem;letter-spacing:-.025em;font-weight:600;margin:0 0 20px;color:var(--pf-ink)}.pf-marketing-panel{padding:20px 22px;background:#eae6dc;border:1px solid var(--pf-line)}.pf-skills-compact .pf-marketing-panel strong{font-size:1.02rem;line-height:1.45;color:var(--pf-orange);font-weight:600}.pf-skills-compact .pf-marketing-panel p{margin:7px 0 0;font-size:.86rem;line-height:1.7;color:var(--pf-muted)}@media(max-width:560px){.pf-marketing-panel{padding:16px}}
