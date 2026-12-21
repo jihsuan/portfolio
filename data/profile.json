@@ -264,6 +264,14 @@
     {
       "title": "網頁前端與電商平台",
       "detail": "獨立前端製作、SaaS 平台維護、Shopify、GemPages、App 整合、SEO"
+    },
+    {
+      "title": "基礎影音剪輯與後製",
+      "detail": "基礎應用：Premiere Pro、After Effects（入門）"
+    },
+    {
+      "title": "溝通協作與簡報",
+      "detail": "跨部門協作、廠商溝通、多媒體簡報製作"
     }
   ],
   "marketing_design": [
@@ -284,17 +292,5 @@
       "detail": "社群圖像設計"
     }
   ],
-  "additional_skills": [
-    {
-      "title": "基礎影音剪輯與後製",
-      "detail": "Premiere Pro、After Effects（入門）",
-      "level": "基礎應用"
-    },
-    {
-      "title": "跨部門協作與廠商溝通"
-    },
-    {
-      "title": "多媒體簡報製作"
-    }
-  ]
+  "additional_skills": []
 }
