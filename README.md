@@ -4,7 +4,7 @@
 
 ## 頁面
 
-- `index.html`：個人介紹、學經歷、工具、核心專長與 25 項工作技能。
+- `index.html`：個人介紹、學經歷、工具、核心專長與整合行銷視覺設計。
 - `mova.html`：介面優化/後臺維護：MOVA Shopify 案例與既有互動展示。
 - `photography.html`：四個攝影企劃專案、流程與 40 張精選照片。
 - `graphic-design.html`：SodaStream 主打專案、32 張平面作品與 MOVA 短影音，支援作品放大瀏覽。
