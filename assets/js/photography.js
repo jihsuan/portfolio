@@ -13,7 +13,7 @@
     const item = activePictures[selected];
     picture.src = item.dataset.fullImage;
     picture.alt = item.dataset.caption;
-    caption.textContent = item.dataset.caption;
+    caption.textContent = [item.dataset.caption, item.dataset.captionEn].filter(Boolean).join('\n');
     counter.textContent = `${selected + 1} / ${activePictures.length}`;
     const next = new Image();
     next.src = activePictures[(selected + 1) % activePictures.length].dataset.fullImage;
