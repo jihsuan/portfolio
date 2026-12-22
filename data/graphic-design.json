@@ -2,7 +2,7 @@
   "groups": [
     {
       "brand": "SodaStream",
-      "images": 14
+      "images": 6
     },
     {
       "brand": "BRAUN",
@@ -64,26 +64,6 @@
       "thumbnail_width": 720
     },
     {
-      "slug": "sodastream-yellow",
-      "caption": "SodaStream 氣泡好物：鮮黃與珊瑚粉配色",
-      "brand": "SodaStream",
-      "full": "assets/graphic-design/sodastream-yellow.webp",
-      "thumbnail": "assets/graphic-design/sodastream-yellow-720.webp",
-      "width": 1254,
-      "height": 1254,
-      "thumbnail_width": 720
-    },
-    {
-      "slug": "sodastream-blue-bubble",
-      "caption": "SodaStream 快樂起泡：深藍氣泡促購視覺",
-      "brand": "SodaStream",
-      "full": "assets/graphic-design/sodastream-blue-bubble.webp",
-      "thumbnail": "assets/graphic-design/sodastream-blue-bubble-720.webp",
-      "width": 1254,
-      "height": 1254,
-      "thumbnail_width": 720
-    },
-    {
       "slug": "sodastream-citrus",
       "caption": "SodaStream 好喝日常：柑橘與飲品情境",
       "brand": "SodaStream",
@@ -94,71 +74,11 @@
       "thumbnail_width": 720
     },
     {
-      "slug": "sodastream-lime-stage",
-      "caption": "SodaStream 清爽日常：萊姆綠商品舞台",
-      "brand": "SodaStream",
-      "full": "assets/graphic-design/sodastream-lime-stage.webp",
-      "thumbnail": "assets/graphic-design/sodastream-lime-stage-720.webp",
-      "width": 1254,
-      "height": 1254,
-      "thumbnail_width": 720
-    },
-    {
-      "slug": "sodastream-coral-flash",
-      "caption": "SodaStream 好價上場：藍橘色塊與商品陳列",
-      "brand": "SodaStream",
-      "full": "assets/graphic-design/sodastream-coral-flash.webp",
-      "thumbnail": "assets/graphic-design/sodastream-coral-flash-720.webp",
-      "width": 1254,
-      "height": 1254,
-      "thumbnail_width": 720
-    },
-    {
-      "slug": "sodastream-bubble-party",
-      "caption": "SodaStream 交換一點氣泡快樂：藍綠聖誕視覺",
-      "brand": "SodaStream",
-      "full": "assets/graphic-design/sodastream-bubble-party.webp",
-      "thumbnail": "assets/graphic-design/sodastream-bubble-party-720.webp",
-      "width": 1254,
-      "height": 1254,
-      "thumbnail_width": 720
-    },
-    {
       "slug": "sodastream-coral-christmas",
       "caption": "SodaStream 禮物打開快樂冒泡：珊瑚紅節慶視覺",
       "brand": "SodaStream",
       "full": "assets/graphic-design/sodastream-coral-christmas.webp",
       "thumbnail": "assets/graphic-design/sodastream-coral-christmas-720.webp",
-      "width": 1254,
-      "height": 1254,
-      "thumbnail_width": 720
-    },
-    {
-      "slug": "sodastream-violet-gift",
-      "caption": "SodaStream 把快樂帶著走：紫色與粉紅緞帶視覺",
-      "brand": "SodaStream",
-      "full": "assets/graphic-design/sodastream-violet-gift.webp",
-      "thumbnail": "assets/graphic-design/sodastream-violet-gift-720.webp",
-      "width": 1254,
-      "height": 1254,
-      "thumbnail_width": 720
-    },
-    {
-      "slug": "sodastream-orange-christmas",
-      "caption": "SodaStream 把快樂交換給你：橘藍聖誕視覺",
-      "brand": "SodaStream",
-      "full": "assets/graphic-design/sodastream-orange-christmas.webp",
-      "thumbnail": "assets/graphic-design/sodastream-orange-christmas-720.webp",
-      "width": 1254,
-      "height": 1254,
-      "thumbnail_width": 720
-    },
-    {
-      "slug": "sodastream-citrus-tree",
-      "caption": "SodaStream 新鮮快樂：柑橘聖誕樹與商品情境",
-      "brand": "SodaStream",
-      "full": "assets/graphic-design/sodastream-citrus-tree.webp",
-      "thumbnail": "assets/graphic-design/sodastream-citrus-tree-720.webp",
       "width": 1254,
       "height": 1254,
       "thumbnail_width": 720
