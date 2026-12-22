@@ -19,7 +19,7 @@
     },
     {
       "brand": "品牌識別與字標設計",
-      "images": 6
+      "images": 5
     }
   ],
   "artworks": [
@@ -249,16 +249,6 @@
       "brand": "品牌識別與字標設計",
       "full": "assets/graphic-design/wedding-identity-1.webp",
       "thumbnail": "assets/graphic-design/wedding-identity-1.webp",
-      "width": 1600,
-      "height": 1132,
-      "thumbnail_width": 1600
-    },
-    {
-      "slug": "wedding-identity-2",
-      "caption": "婚禮品牌識別與配色｜提案二",
-      "brand": "品牌識別與字標設計",
-      "full": "assets/graphic-design/wedding-identity-2.webp",
-      "thumbnail": "assets/graphic-design/wedding-identity-2.webp",
       "width": 1600,
       "height": 1132,
       "thumbnail_width": 1600
