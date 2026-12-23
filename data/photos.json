@@ -12,30 +12,10 @@
   {
     "project": "2024 Q4",
     "slug": "2024-q4",
-    "order": 2,
-    "caption": "日常居家：座椅與空間陳列",
-    "image": "assets/photos/2024-q4-02.webp",
-    "thumbnail": "assets/photos/2024-q4-02-sm.webp",
-    "width": 2000,
-    "height": 1334
-  },
-  {
-    "project": "2024 Q4",
-    "slug": "2024-q4",
     "order": 3,
     "caption": "聖誕主題：節慶場景全貌",
     "image": "assets/photos/2024-q4-03.webp",
     "thumbnail": "assets/photos/2024-q4-03-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2024 Q4",
-    "slug": "2024-q4",
-    "order": 4,
-    "caption": "聖誕贈禮：商品組合與層次",
-    "image": "assets/photos/2024-q4-04.webp",
-    "thumbnail": "assets/photos/2024-q4-04.webp",
     "width": 2400,
     "height": 1601
   },
@@ -62,32 +42,12 @@
   {
     "project": "2024 Q4",
     "slug": "2024-q4",
-    "order": 7,
-    "caption": "新年居家：暖色生活場景",
-    "image": "assets/photos/2024-q4-07.webp",
-    "thumbnail": "assets/photos/2024-q4-07-sm.webp",
-    "width": 2000,
-    "height": 1600
-  },
-  {
-    "project": "2024 Q4",
-    "slug": "2024-q4",
     "order": 8,
     "caption": "居家飲品：氣泡水機情境",
     "image": "assets/photos/2024-q4-08.webp",
     "thumbnail": "assets/photos/2024-q4-08-sm.webp",
     "width": 2000,
     "height": 1334
-  },
-  {
-    "project": "2024 Q4",
-    "slug": "2024-q4",
-    "order": 9,
-    "caption": "衛浴空間：個人照護陳列",
-    "image": "assets/photos/2024-q4-09.webp",
-    "thumbnail": "assets/photos/2024-q4-09-sm.webp",
-    "width": 2400,
-    "height": 1601
   },
   {
     "project": "2024 Q4",
@@ -106,26 +66,6 @@
     "caption": "專業服務：工程師操作情境",
     "image": "assets/photos/2025-q1-01.webp",
     "thumbnail": "assets/photos/2025-q1-01-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2025 Q1_深層清潔",
-    "slug": "2025-q1",
-    "order": 2,
-    "caption": "組裝作業：吸塵器操作特寫",
-    "image": "assets/photos/2025-q1-02.webp",
-    "thumbnail": "assets/photos/2025-q1-02-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2025 Q1_深層清潔",
-    "slug": "2025-q1",
-    "order": 3,
-    "caption": "產品拆解：吹風機內部操作",
-    "image": "assets/photos/2025-q1-03.webp",
-    "thumbnail": "assets/photos/2025-q1-03-sm.webp",
     "width": 2400,
     "height": 1601
   },
@@ -152,16 +92,6 @@
   {
     "project": "2025 Q1_深層清潔",
     "slug": "2025-q1",
-    "order": 6,
-    "caption": "除塵作業：操作細節取景",
-    "image": "assets/photos/2025-q1-06.webp",
-    "thumbnail": "assets/photos/2025-q1-06-sm.webp",
-    "width": 2000,
-    "height": 1334
-  },
-  {
-    "project": "2025 Q1_深層清潔",
-    "slug": "2025-q1",
     "order": 7,
     "caption": "零件清洗：手部操作特寫",
     "image": "assets/photos/2025-q1-07.webp",
@@ -178,16 +108,6 @@
     "thumbnail": "assets/photos/2025-q1-08-sm.webp",
     "width": 2000,
     "height": 1334
-  },
-  {
-    "project": "2025 Q1_深層清潔",
-    "slug": "2025-q1",
-    "order": 9,
-    "caption": "零件陳列：吸塵器結構分解",
-    "image": "assets/photos/2025-q1-09.webp",
-    "thumbnail": "assets/photos/2025-q1-09-sm.webp",
-    "width": 2400,
-    "height": 1601
   },
   {
     "project": "2025 Q1_深層清潔",
@@ -212,30 +132,10 @@
   {
     "project": "2025 Q2",
     "slug": "2025-q2",
-    "order": 2,
-    "caption": "桌面陳列：燈具與生活細節",
-    "image": "assets/photos/2025-q2-02.webp",
-    "thumbnail": "assets/photos/2025-q2-02-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2025 Q2",
-    "slug": "2025-q2",
     "order": 3,
     "caption": "生活示範：座椅與人物情境",
     "image": "assets/photos/2025-q2-03.webp",
     "thumbnail": "assets/photos/2025-q2-03-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2025 Q2",
-    "slug": "2025-q2",
-    "order": 4,
-    "caption": "居家運動：商品與空間配置",
-    "image": "assets/photos/2025-q2-04.webp",
-    "thumbnail": "assets/photos/2025-q2-04-sm.webp",
     "width": 2400,
     "height": 1601
   },
@@ -252,30 +152,10 @@
   {
     "project": "2025 Q2",
     "slug": "2025-q2",
-    "order": 6,
-    "caption": "餐廚細節：器皿與料理層次",
-    "image": "assets/photos/2025-q2-06.webp",
-    "thumbnail": "assets/photos/2025-q2-06-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2025 Q2",
-    "slug": "2025-q2",
     "order": 7,
     "caption": "造型家電：粉色系列組合",
     "image": "assets/photos/2025-q2-07.webp",
     "thumbnail": "assets/photos/2025-q2-07-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2025 Q2",
-    "slug": "2025-q2",
-    "order": 8,
-    "caption": "臥室情境：織品與商品配色",
-    "image": "assets/photos/2025-q2-08.webp",
-    "thumbnail": "assets/photos/2025-q2-08-sm.webp",
     "width": 2400,
     "height": 1601
   },
@@ -332,16 +212,6 @@
   {
     "project": "2026 Q2",
     "slug": "2026-q2",
-    "order": 4,
-    "caption": "居家清潔：暖光客廳場景",
-    "image": "assets/photos/2026-q2-04.webp",
-    "thumbnail": "assets/photos/2026-q2-04-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2026 Q2",
-    "slug": "2026-q2",
     "order": 5,
     "caption": "衛浴空間：窗光與商品陳列",
     "image": "assets/photos/2026-q2-05.webp",
@@ -352,42 +222,12 @@
   {
     "project": "2026 Q2",
     "slug": "2026-q2",
-    "order": 6,
-    "caption": "造型家電：光影與質感特寫",
-    "image": "assets/photos/2026-q2-06.webp",
-    "thumbnail": "assets/photos/2026-q2-06-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2026 Q2",
-    "slug": "2026-q2",
-    "order": 7,
-    "caption": "花園陳列：旅行用品俯拍",
-    "image": "assets/photos/2026-q2-07.webp",
-    "thumbnail": "assets/photos/2026-q2-07-sm.webp",
-    "width": 2400,
-    "height": 1601
-  },
-  {
-    "project": "2026 Q2",
-    "slug": "2026-q2",
     "order": 8,
     "caption": "森林情境：商品與自然質感",
     "image": "assets/photos/2026-q2-08.webp",
     "thumbnail": "assets/photos/2026-q2-08-sm.webp",
     "width": 2000,
     "height": 1334
-  },
-  {
-    "project": "2026 Q2",
-    "slug": "2026-q2",
-    "order": 9,
-    "caption": "臥室情境：留白與自然光影",
-    "image": "assets/photos/2026-q2-09.webp",
-    "thumbnail": "assets/photos/2026-q2-09-sm.webp",
-    "width": 1601,
-    "height": 2400
   },
   {
     "project": "2026 Q2",
